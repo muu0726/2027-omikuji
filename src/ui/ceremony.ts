@@ -27,7 +27,6 @@ export class CeremonyController {
   private shakeInstruction = document.getElementById("shake-instruction")!;
   private shakeSubhint = document.getElementById("shake-subhint")!;
   private shakeSkipHint = document.getElementById("shake-skip-hint")!;
-  private stepBadge = document.getElementById("ceremony-step-badge")!;
   private caption = document.getElementById("ceremony-caption")!;
   private cabinetGrid = document.getElementById("cabinet-grid")!;
   private scrollEl = document.getElementById("ceremony-scroll")!;
@@ -190,7 +189,6 @@ export class CeremonyController {
     const targetNo = this.fortune.no;
     const targetCell = this.drawerCells.get(targetNo);
     this.updateDots(Math.min(5, nextStage));
-    this.stepBadge.textContent = `${Math.min(5, nextStage)} / 5`;
 
     if (nextStage === 2) {
       this.shakeSkipHint.hidden = true;

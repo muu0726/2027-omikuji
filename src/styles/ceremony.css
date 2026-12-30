@@ -56,17 +56,6 @@
       margin-top: 6px;
     }
 
-    .ceremony-step-badge {
-      display: inline-block;
-      font-size: 0.68rem;
-      letter-spacing: 0.22em;
-      color: #2c1608;
-      background: linear-gradient(90deg, #f5d87e, #e5b94c);
-      border-radius: 999px;
-      padding: 2px 12px;
-      font-weight: 700;
-    }
-
     .ceremony-caption {
       font-size: clamp(1rem, 4.3vw, 1.22rem);
       font-weight: 700;
