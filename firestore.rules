@@ -1,0 +1,234 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model
+// ===============================================================
+//
+// 2027 New Year Omikuji Web App (Firebase Spark plan, no Cloud Functions)
+//
+// Collection: pools/{year}/sticks/{stickId}
+// Document ID: stickId matching ^([1-9]|[1-4][0-9]|50)$ (only year == '2027')
+// Fields:
+//   - no: int (required, immutable after create, 1..50, string(no) == stickId)
+//   - rank: string (required, immutable after create, enum: 大吉/中吉/吉/小吉/末吉/凶)
+//   - special: string (required, immutable after create, 0..40 chars)
+//   - title: string (required, immutable after create, 1..60 chars)
+//   - summary: string (required, immutable after create, 1..300 chars)
+//   - action: string (required, immutable after create, 1..200 chars)
+//   - avoid: string (required, immutable after create, 1..200 chars)
+//   - lucky: string (required, immutable after create, 1..200 chars)
+//   - note: string (required, immutable after create, 1..200 chars)
+//   - theme: string (required, immutable after create, enum: special/gold/vermilion/amber/sage/indigo/sumi)
+//   - drawn: bool (required, false on create/admin reset; false -> true on user draw)
+//   - drawnAt: timestamp | null (required, null on create/admin reset; == request.time on user draw)
+//   - drawnBy: string (required, '' on create/admin reset; == request.auth.uid on user draw)
+//
+// Collection: devices/{deviceId}
+// Document ID: Firebase Auth UID (request.auth.uid)
+// Fields:
+//   - year: string (required, must be '2027')
+//   - no: int (required, 1..50)
+//   - result: map (required, exact keys: no, rank, special, title, summary, action, avoid, lucky, note, theme)
+//       - no: int (required, == document's no)
+//       - rank: string (required, enum)
+//       - special: string (required, 0..40 chars)
+//       - title: string (required, 1..60 chars)
+//       - summary: string (required, 1..300 chars)
+//       - action: string (required, 1..200 chars)
+//       - avoid: string (required, 1..200 chars)
+//       - lucky: string (required, 1..200 chars)
+//       - note: string (required, 1..200 chars)
+//       - theme: string (required, enum)
+//   - drawnAt: timestamp (required, == request.time)
+// Note: Immutable after create (update denied). Owners and admins may delete for reset.
+//
+// Collection: resolutions/{resId}
+// Document ID: Auto-generated ID
+// Fields:
+//   - year: string (required, must be '2027')
+//   - nickname: string (required, 0..20 chars)
+//   - text: string (required, 1..120 chars)
+//   - rank: string (required, enum)
+//   - no: int (required, 1..50)
+//   - deviceId: string (required, == request.auth.uid)
+//   - createdAt: timestamp (required, == request.time)
+// Note: Immutable after create (update denied). Only admins may delete.
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return request.auth != null &&
+        request.auth.token.email == 'admin@omikuji2027.local' &&
+        request.auth.token.firebase.sign_in_provider == 'password';
+    }
+
+    function isValidRank(r) {
+      return r in ['大吉', '中吉', '吉', '小吉', '末吉', '凶'];
+    }
+
+    function isValidTheme(t) {
+      return t in ['special', 'gold', 'vermilion', 'amber', 'sage', 'indigo', 'sumi'];
+    }
+
+    function isValidStickId(stickId) {
+      return stickId.matches('^([1-9]|[1-4][0-9]|50)$');
+    }
+
+    function isValidStickNumber(no) {
+      return no is int && no >= 1 && no <= 50;
+    }
+
+    function isValidStr(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function hasExactKeys(data, fields) {
+      return data.keys().hasAll(fields) && data.keys().hasOnly(fields);
+    }
+
+    // ===============================================================
+    // Domain Validators
+    // ===============================================================
+
+    function isValidStickContent(data, stickId) {
+      let allowedKeys = [
+        'no', 'rank', 'special', 'title', 'summary',
+        'action', 'avoid', 'lucky', 'note', 'theme',
+        'drawn', 'drawnAt', 'drawnBy'
+      ];
+      return hasExactKeys(data, allowedKeys) &&
+        isValidStickNumber(data.no) &&
+        string(data.no) == stickId &&
+        isValidRank(data.rank) &&
+        isValidTheme(data.theme) &&
+        isValidStr(data.special, 0, 40) &&
+        isValidStr(data.title, 1, 60) &&
+        isValidStr(data.summary, 1, 300) &&
+        isValidStr(data.action, 1, 200) &&
+        isValidStr(data.avoid, 1, 200) &&
+        isValidStr(data.lucky, 1, 200) &&
+        isValidStr(data.note, 1, 200);
+    }
+
+    // Used for admin create and full reset updates
+    function isValidStickReset(data, stickId) {
+      return isValidStickContent(data, stickId) &&
+        data.drawn == false &&
+        data.drawnAt == null &&
+        data.drawnBy == '';
+    }
+
+    // Used for regular signed-in user atomic draw transition (false -> true)
+    function isValidStickDraw(newData, oldData, stickId) {
+      return isValidStickContent(newData, stickId) &&
+        oldData.drawn == false &&
+        newData.drawn == true &&
+        newData.drawnBy == request.auth.uid &&
+        newData.drawnAt == request.time &&
+        newData.diff(oldData).affectedKeys().hasOnly(['drawn', 'drawnAt', 'drawnBy']);
+    }
+
+    function isValidResultMap(result, expectedNo) {
+      let allowedKeys = [
+        'no', 'rank', 'special', 'title', 'summary',
+        'action', 'avoid', 'lucky', 'note', 'theme'
+      ];
+      return result is map &&
+        hasExactKeys(result, allowedKeys) &&
+        result.no == expectedNo &&
+        isValidRank(result.rank) &&
+        isValidTheme(result.theme) &&
+        isValidStr(result.special, 0, 40) &&
+        isValidStr(result.title, 1, 60) &&
+        isValidStr(result.summary, 1, 300) &&
+        isValidStr(result.action, 1, 200) &&
+        isValidStr(result.avoid, 1, 200) &&
+        isValidStr(result.lucky, 1, 200) &&
+        isValidStr(result.note, 1, 200);
+    }
+
+    function isValidDevice(data) {
+      let allowedKeys = ['year', 'no', 'result', 'drawnAt'];
+      return hasExactKeys(data, allowedKeys) &&
+        data.year == '2027' &&
+        isValidStickNumber(data.no) &&
+        isValidResultMap(data.result, data.no) &&
+        data.drawnAt == request.time;
+    }
+
+    function isValidResolution(data) {
+      let allowedKeys = [
+        'year', 'nickname', 'text', 'rank', 'no', 'deviceId', 'createdAt'
+      ];
+      return hasExactKeys(data, allowedKeys) &&
+        data.year == '2027' &&
+        isValidStr(data.nickname, 0, 20) &&
+        isValidStr(data.text, 1, 120) &&
+        isValidRank(data.rank) &&
+        isValidStickNumber(data.no) &&
+        data.deviceId == request.auth.uid &&
+        data.createdAt == request.time;
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    // Omikuji stick pool (2027 only)
+    match /pools/{year}/sticks/{stickId} {
+      // Omit isValidStickId from read so collection list/count queries succeed
+      allow read: if isSignedIn() && year == '2027';
+
+      allow create: if isAdmin() &&
+        year == '2027' &&
+        isValidStickId(stickId) &&
+        isValidStickReset(request.resource.data, stickId);
+
+      allow update: if year == '2027' &&
+        isValidStickId(stickId) && (
+          (isAdmin() && isValidStickReset(request.resource.data, stickId)) ||
+          (isSignedIn() && isValidStickDraw(request.resource.data, resource.data, stickId))
+        );
+
+      allow delete: if isAdmin() &&
+        year == '2027' &&
+        isValidStickId(stickId);
+    }
+
+    // One-draw-per-device record (keyed by Firebase Auth UID)
+    match /devices/{deviceId} {
+      allow read: if isAdmin() || isOwner(deviceId);
+      allow create: if isOwner(deviceId) && isValidDevice(request.resource.data);
+      allow update: if false;
+      allow delete: if isAdmin() || isOwner(deviceId);
+    }
+
+    // New Year resolutions board
+    match /resolutions/{resId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn() && isValidResolution(request.resource.data);
+      allow update: if false;
+      allow delete: if isAdmin();
+    }
+
+    // Default deny for everything else
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

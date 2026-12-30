@@ -1,3 +1,6 @@
 .DS_Store
+.firebase/
+firebase-debug.log*
+firestore-debug.log*
 プロンプト.md
 追加プロンプト.md

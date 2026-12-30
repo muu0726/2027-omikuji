@@ -520,13 +520,13 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: clamp(6px, 1.4dvh, 12px);
-      margin-top: clamp(18px, 3.2dvh, 34px);
+      gap: clamp(4px, 0.9dvh, 8px);
+      margin-top: clamp(10px, 2dvh, 22px);
       text-align: center;
     }
 
     .shake-instruction {
-      font-size: clamp(1.12rem, 5vw, 1.42rem);
+      font-size: clamp(1.1rem, 4.8vw, 1.38rem);
       font-weight: 700;
       letter-spacing: 0.12em;
       color: var(--gold-light);
@@ -535,7 +535,7 @@
     }
 
     .shake-subhint {
-      font-size: clamp(0.76rem, 3.2vw, 0.86rem);
+      font-size: clamp(0.75rem, 3.1vw, 0.84rem);
       letter-spacing: 0.08em;
       color: rgba(255, 242, 178, 0.8);
     }
@@ -544,13 +544,13 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      height: clamp(46px, 7.2dvh, 60px);
-      margin-top: 2px;
+      height: clamp(38px, 5.8dvh, 50px);
+      margin-top: 1px;
     }
 
     .phone-guide svg {
-      width: clamp(56px, 14vw, 68px);
-      height: clamp(46px, 7.2dvh, 58px);
+      width: clamp(48px, 12vw, 60px);
+      height: clamp(38px, 5.8dvh, 50px);
       overflow: visible;
     }
 
@@ -580,22 +580,23 @@
 
     .cylinder-aura {
       position: absolute;
-      width: min(76vw, 310px);
-      height: min(76vw, 310px);
+      width: min(92vw, 370px);
+      height: min(92vw, 370px);
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(255, 242, 178, 0.22) 0%, rgba(229, 185, 76, 0.08) 45%, transparent 72%);
+      background: radial-gradient(circle, rgba(255, 242, 178, 0.24) 0%, rgba(229, 185, 76, 0.1) 48%, transparent 74%);
       pointer-events: none;
       transition: transform 0.3s ease, opacity 0.3s ease;
     }
     .cylinder-stage.is-climax .cylinder-aura {
-      transform: scale(1.45);
+      transform: scale(1.38);
       opacity: 1;
     }
 
+    /* 画面いっぱいに大きく表示する木目調・六角おみくじ筒 */
     .cylinder-wrap {
       position: relative;
-      width: clamp(168px, 44vw, 206px);
-      height: clamp(252px, 38dvh, 304px);
+      width: clamp(244px, 70vw, 316px);
+      height: clamp(336px, 50dvh, 430px);
       display: flex;
       align-items: flex-end;
       justify-content: center;
@@ -613,21 +614,21 @@
       animation: cylinderFinalShake 0.56s cubic-bezier(0.25, 0.85, 0.32, 1) both;
     }
 
-    /* 竹棒（おみくじ棒） */
+    /* 竹棒（大きな筒の穴から飛び出す） */
     .fortune-stick {
       position: absolute;
-      bottom: 66%;
+      bottom: 72%;
       left: 50%;
-      width: 16px;
-      height: clamp(106px, 16dvh, 130px);
-      margin-left: -8px;
-      border-radius: 3px 3px 1px 1px;
+      width: 24px;
+      height: clamp(134px, 20dvh, 170px);
+      margin-left: -12px;
+      border-radius: 4px 4px 2px 2px;
       background: linear-gradient(90deg, #b88b4d 0%, #f5dfb0 46%, #d9b474 82%, #9a6f36 100%);
-      border: 1.5px solid var(--wood-outline);
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.42);
+      border: 2px solid var(--wood-outline);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.44);
       z-index: 1;
       opacity: 0;
-      transform: translateY(72px) scaleY(0.84);
+      transform: translateY(84px) scaleY(0.84);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -637,19 +638,19 @@
 
     .fortune-stick-tip {
       width: 100%;
-      height: 16px;
+      height: 22px;
       background: linear-gradient(90deg, #9a1a16 0%, #dc3c2a 50%, #8f1414 100%);
-      border-bottom: 1.5px solid var(--wood-outline);
+      border-bottom: 2px solid var(--wood-outline);
       flex-shrink: 0;
     }
 
     .fortune-stick-num {
       writing-mode: vertical-rl;
-      font-size: 9px;
-      font-weight: 700;
+      font-size: 11px;
+      font-weight: 900;
       color: var(--ink);
       letter-spacing: 0.06em;
-      margin-top: 7px;
+      margin-top: 9px;
       line-height: 1;
     }
 
@@ -658,30 +659,30 @@
       animation: stickEject 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
-    /* 木目調六角おみくじ筒 SVG */
+    /* 木目調六角おみくじ筒 SVG（大型主役サイズ） */
     .wooden-box-svg {
       position: relative;
       z-index: 2;
       width: 100%;
-      height: clamp(220px, 33dvh, 272px);
+      height: clamp(310px, 47dvh, 400px);
       overflow: visible;
-      filter: drop-shadow(0 18px 26px rgba(18, 2, 4, 0.56));
+      filter: drop-shadow(0 22px 30px rgba(18, 2, 4, 0.6));
     }
 
     .wood-box-label {
       font-family: var(--font-serif);
-      font-size: 32px;
+      font-size: 34px;
       font-weight: 900;
       fill: #1b100b;
       text-anchor: middle;
     }
 
     .cylinder-shadow {
-      width: clamp(128px, 34vw, 158px);
-      height: 18px;
+      width: clamp(190px, 56vw, 246px);
+      height: 22px;
       margin-top: -6px;
       border-radius: 50%;
-      background: radial-gradient(ellipse at center, rgba(16, 2, 4, 0.72) 0%, rgba(16, 2, 4, 0.28) 54%, transparent 78%);
+      background: radial-gradient(ellipse at center, rgba(16, 2, 4, 0.74) 0%, rgba(16, 2, 4, 0.3) 54%, transparent 78%);
     }
 
     .cylinder-shadow.is-bounce {
@@ -760,17 +761,22 @@
     }
 
     /* =========================================
-       画面3: 結果発表画面
+       画面3: 結果発表画面（スクロール対応＋抱負フォーム）
        ========================================= */
     #screen-result {
-      justify-content: center;
-      gap: clamp(10px, 1.8dvh, 18px);
+      justify-content: flex-start;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-y: contain;
+      gap: 14px;
+      padding-top: calc(56px + var(--safe-top));
+      padding-bottom: calc(32px + var(--safe-bottom));
     }
 
     .result-card-wrap {
       position: relative;
       width: min(358px, 91vw);
-      max-height: calc(100dvh - 116px - var(--safe-top) - var(--safe-bottom));
+      flex-shrink: 0;
       display: flex;
       justify-content: center;
     }
@@ -818,9 +824,6 @@
       --card-ink-soft: var(--ink-soft);
       position: relative;
       width: 100%;
-      max-height: calc(100dvh - 116px - var(--safe-top) - var(--safe-bottom));
-      overflow-y: auto;
-      overscroll-behavior: contain;
       padding: clamp(12px, 2dvh, 18px) clamp(14px, 4.2vw, 20px) clamp(12px, 1.9dvh, 16px);
       border-radius: 10px;
       color: var(--card-ink);
@@ -1163,15 +1166,351 @@
     }
 
     .result-footer {
+      width: min(358px, 91vw);
+      flex-shrink: 0;
       display: flex;
       flex-direction: column;
       align-items: center;
+      gap: 10px;
       opacity: 0;
       transform: translateY(10px);
     }
 
     #screen-result.is-active .result-footer {
       animation: fadeSlideUp 0.55s ease forwards 0.45s;
+    }
+
+    /* オープニングの補助リンク */
+    .opening-sub-link {
+      background: rgba(74, 8, 18, 0.52);
+      border: 1px solid rgba(229, 185, 76, 0.52);
+      border-radius: 999px;
+      color: var(--gold-light);
+      font-family: var(--font-serif);
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      padding: 6px 16px;
+      cursor: pointer;
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+    .opening-sub-link:active { transform: scale(0.96); }
+
+    /* 今年の抱負投稿フォーム（結果カード下部） */
+    .resolution-card {
+      width: min(358px, 91vw);
+      flex-shrink: 0;
+      padding: 16px 16px 14px;
+      border-radius: 10px;
+      color: var(--ink);
+      background: linear-gradient(175deg, #fdf8ec 0%, var(--washi) 58%, var(--washi-warm) 100%);
+      border: 1.8px solid var(--gold-dark);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42), inset 0 0 0 3px rgba(176, 125, 31, 0.16);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .resolution-heading {
+      text-align: center;
+      font-size: 0.96rem;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      color: var(--crimson-mid);
+      border-bottom: 1px solid rgba(176, 125, 31, 0.36);
+      padding-bottom: 6px;
+    }
+
+    .resolution-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .resolution-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--ink-soft);
+    }
+
+    .resolution-input,
+    .resolution-textarea {
+      width: 100%;
+      padding: 9px 11px;
+      font-family: var(--font-serif);
+      font-size: 0.88rem;
+      color: var(--ink);
+      background: #fffdf7;
+      border: 1px solid rgba(176, 125, 31, 0.56);
+      border-radius: 6px;
+      outline: none;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+    .resolution-textarea {
+      min-height: 70px;
+      resize: none;
+      line-height: 1.48;
+    }
+    .resolution-input:focus,
+    .resolution-textarea:focus {
+      border-color: var(--vermilion);
+      box-shadow: 0 0 0 2px rgba(200, 44, 36, 0.14);
+    }
+
+    .resolution-status {
+      font-size: 0.74rem;
+      text-align: center;
+      min-height: 1.15em;
+      font-weight: 700;
+      color: #216136;
+    }
+    .resolution-status.is-error {
+      color: #b51814;
+    }
+
+    /* =========================================
+       画面4: みんなの抱負ボード（絵馬・短冊風）
+       ========================================= */
+    #screen-board {
+      justify-content: flex-start;
+      gap: 10px;
+      padding-top: calc(20px + var(--safe-top));
+      padding-bottom: calc(18px + var(--safe-bottom));
+    }
+
+    .board-header {
+      width: min(390px, 94vw);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      padding-right: 40px;
+      padding-left: 40px;
+    }
+
+    .board-title {
+      font-size: clamp(1.12rem, 4.8vw, 1.32rem);
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      color: var(--gold-light);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+    }
+
+    .board-subtitle {
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      color: rgba(255, 242, 178, 0.78);
+    }
+
+    .board-controls {
+      width: min(390px, 94vw);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .board-filter-row {
+      display: flex;
+      gap: 5px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .board-filter-row::-webkit-scrollbar { display: none; }
+
+    .board-chip {
+      flex-shrink: 0;
+      padding: 4px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(229, 185, 76, 0.5);
+      background: rgba(74, 8, 18, 0.7);
+      color: var(--gold-light);
+      font-family: var(--font-serif);
+      font-size: 0.74rem;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+    }
+    .board-chip.is-active {
+      background: linear-gradient(180deg, #f5d87e 0%, #d49f35 100%);
+      color: #2c1608;
+      font-weight: 700;
+      border-color: var(--gold-light);
+    }
+
+    .board-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      color: rgba(255, 242, 178, 0.85);
+    }
+
+    .board-refresh-btn {
+      background: rgba(74, 8, 18, 0.72);
+      border: 1px solid rgba(229, 185, 76, 0.58);
+      color: var(--gold-light);
+      border-radius: 999px;
+      padding: 3px 11px;
+      font-family: var(--font-serif);
+      font-size: 0.7rem;
+      cursor: pointer;
+    }
+
+    .board-list {
+      width: min(390px, 94vw);
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-y: contain;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 2px 2px 10px;
+    }
+
+    /* 絵馬カード */
+    .ema-card {
+      position: relative;
+      padding: 18px 14px 12px;
+      color: var(--ink);
+      background: linear-gradient(175deg, #f4d8ad 0%, #ecd0a3 55%, #e1bd89 100%);
+      clip-path: polygon(50% 0%, 100% 14px, 100% 100%, 0% 100%, 0% 14px);
+      border-left: 2px solid #7d4e25;
+      border-right: 2px solid #7d4e25;
+      border-bottom: 3px solid #6b3f1b;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.36);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .ema-hole {
+      position: absolute;
+      top: 7px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #c82c24;
+      border: 1.5px solid #6b1a14;
+      box-shadow: 0 0 0 1px rgba(255, 242, 178, 0.45);
+    }
+
+    .ema-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.7rem;
+      border-bottom: 1px dashed rgba(107, 63, 27, 0.38);
+      padding-bottom: 4px;
+    }
+
+    .ema-rank-pill {
+      font-weight: 900;
+      font-size: 0.68rem;
+      padding: 1px 8px;
+      border-radius: 999px;
+      color: #fffaf0;
+      background: #9c2b22;
+      letter-spacing: 0.08em;
+    }
+    .ema-rank-pill[data-rank="大吉"] { background: linear-gradient(90deg, #c82c24, #b07d1f); }
+    .ema-rank-pill[data-rank="中吉"] { background: #b83226; }
+    .ema-rank-pill[data-rank="吉"] { background: #8f4714; }
+    .ema-rank-pill[data-rank="小吉"] { background: #3d6342; }
+    .ema-rank-pill[data-rank="末吉"] { background: #2f4b78; }
+    .ema-rank-pill[data-rank="凶"] { background: #2a3444; }
+
+    .ema-date {
+      color: #5b3b23;
+      font-size: 0.66rem;
+    }
+
+    .ema-text {
+      font-size: 0.86rem;
+      line-height: 1.52;
+      color: #24160e;
+      word-break: break-word;
+      white-space: pre-wrap;
+    }
+
+    .ema-nick {
+      text-align: right;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #5a3418;
+    }
+
+    .board-empty {
+      text-align: center;
+      padding: 28px 14px;
+      font-size: 0.84rem;
+      color: rgba(255, 242, 178, 0.85);
+      background: rgba(74, 8, 18, 0.48);
+      border: 1px dashed rgba(229, 185, 76, 0.45);
+      border-radius: 10px;
+    }
+
+    .board-footer {
+      width: min(390px, 94vw);
+      display: flex;
+      justify-content: center;
+    }
+
+    /* Admin 抱負一覧 */
+    .admin-res-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 190px;
+      overflow-y: auto;
+    }
+
+    .admin-res-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 8px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(176, 125, 31, 0.28);
+      font-size: 0.72rem;
+      line-height: 1.38;
+    }
+
+    .admin-res-meta {
+      font-weight: 700;
+      color: var(--crimson-mid);
+      margin-bottom: 2px;
+    }
+
+    .admin-res-text {
+      color: var(--ink);
+      word-break: break-word;
+    }
+
+    .admin-del-btn {
+      flex-shrink: 0;
+      border: 1px solid #b51814;
+      background: #fff2f0;
+      color: #9e1612;
+      border-radius: 5px;
+      padding: 3px 8px;
+      font-family: var(--font-serif);
+      font-size: 0.68rem;
+      font-weight: 700;
+      cursor: pointer;
     }
 
     /* =========================================
@@ -1379,7 +1718,8 @@
     @media (max-height: 690px) {
       .greeting-col--second { margin-top: 20px; }
       .title-char { font-size: 2.05rem; }
-      .wooden-box-svg { height: 206px; }
+      .cylinder-wrap { width: 224px; height: 296px; }
+      .wooden-box-svg { height: 274px; }
       .result-card { padding: 11px 13px; gap: 6px; }
       .fortune-summary { line-height: 1.46; }
       .fortune-item-text { line-height: 1.32; }
@@ -1554,6 +1894,7 @@
 
       <footer id="opening-footer" class="opening-footer">
         <button id="btn-start" class="wa-btn" type="button">おみくじを引く</button>
+        <button id="btn-open-board-home" class="opening-sub-link" type="button">みんなの抱負ボードを見る</button>
         <p id="opening-note" class="opening-note">※音と振動をオンにしてお楽しみください</p>
       </footer>
     </section>
@@ -1774,12 +2115,66 @@
         </article>
       </div>
 
+      <!-- 今年の抱負投稿フォーム -->
+      <section class="resolution-card" aria-label="今年の抱負を奉納">
+        <h3 class="resolution-heading">今年の抱負を絵馬に奉納</h3>
+        <form id="resolution-form" novalidate style="display:flex;flex-direction:column;gap:8px;">
+          <div class="resolution-field">
+            <label class="resolution-label-row" for="res-nickname">
+              <span>ニックネーム（任意）</span>
+              <span>最大20文字</span>
+            </label>
+            <input id="res-nickname" class="resolution-input" type="text" maxlength="20" placeholder="名無しの参拝者">
+          </div>
+          <div class="resolution-field">
+            <label class="resolution-label-row" for="res-text">
+              <span>今年の抱負（必須）</span>
+              <span id="res-char-count">0 / 120</span>
+            </label>
+            <textarea id="res-text" class="resolution-textarea" maxlength="120" placeholder="2027年に叶えたいこと・大切にしたいことを書いてみよう"></textarea>
+          </div>
+          <button id="btn-submit-resolution" class="wa-btn wa-btn--compact" type="submit">絵馬に奉納する</button>
+          <p id="res-status" class="resolution-status" role="status"></p>
+        </form>
+      </section>
+
       <footer class="result-footer">
+        <button id="btn-open-board-result" class="wa-btn wa-btn--ghost" type="button">みんなの抱負ボード</button>
         <button id="btn-back-home" class="wa-btn wa-btn--washi" type="button">最初に戻る</button>
       </footer>
     </section>
 
-    <!-- 画面4: Admin画面（#admin または ?admin=1） -->
+    <!-- 画面4: みんなの抱負ボード（絵馬・短冊風） -->
+    <section id="screen-board" class="screen" aria-label="みんなの抱負ボード">
+      <header class="board-header">
+        <h2 class="board-title">みんなの抱負ボード</h2>
+        <p class="board-subtitle">令和九年 丁未・参拝者の絵馬</p>
+      </header>
+
+      <div class="board-controls">
+        <div id="board-filter-row" class="board-filter-row" role="tablist" aria-label="運勢で絞り込む">
+          <button class="board-chip is-active" type="button" data-filter="すべて">すべて</button>
+          <button class="board-chip" type="button" data-filter="大吉">大吉</button>
+          <button class="board-chip" type="button" data-filter="中吉">中吉</button>
+          <button class="board-chip" type="button" data-filter="吉">吉</button>
+          <button class="board-chip" type="button" data-filter="小吉">小吉</button>
+          <button class="board-chip" type="button" data-filter="末吉">末吉</button>
+          <button class="board-chip" type="button" data-filter="凶">凶</button>
+        </div>
+        <div class="board-meta-row">
+          <span id="board-count">読み込み待機中</span>
+          <button id="btn-board-refresh" class="board-refresh-btn" type="button">↻ 更新</button>
+        </div>
+      </div>
+
+      <div id="board-list" class="board-list" aria-live="polite"></div>
+
+      <footer class="board-footer">
+        <button id="btn-board-back" class="wa-btn wa-btn--washi" type="button">最初に戻る</button>
+      </footer>
+    </section>
+
+    <!-- 画面5: Admin画面（#admin または ?admin=1） -->
     <section id="screen-admin" class="screen" aria-label="管理者画面">
       <div class="admin-card">
         <header class="admin-header">
@@ -1813,13 +2208,19 @@
 
           <div class="admin-actions">
             <button id="btn-reset-device" class="wa-btn wa-btn--washi wa-btn--compact" type="button">この端末の履歴をリセット</button>
-            <button id="btn-reset-lot" class="wa-btn wa-btn--danger wa-btn--compact" type="button">50本ロットを全リセット</button>
+            <button id="btn-reset-lot" class="wa-btn wa-btn--danger wa-btn--compact" type="button">50本ロットを全リセット（初期化）</button>
+          </div>
+
+          <div class="admin-stat-box">
+            <span class="admin-stat-title" id="admin-res-heading">抱負投稿一覧（0件）</span>
+            <div id="admin-res-list" class="admin-res-list"></div>
+            <button id="btn-reset-resolutions" class="wa-btn wa-btn--danger wa-btn--compact" type="button">抱負を全リセット</button>
           </div>
 
           <p id="admin-feedback" class="admin-feedback" role="status"></p>
 
           <p class="admin-note">
-            ※在庫・履歴はこのブラウザの localStorage に保存されています。複数端末での在庫共有や厳密な認証にはバックエンドDBが必要です。
+            ※Cloud Firestore（Spark無料プラン）で全端末の50本ロット・抱負を共有しています。Adminパスワード（1234）はフロントエンド側検証を含むため、厳密な運用にはサーバー側認証の併用を推奨します。
           </p>
         </div>
 
@@ -1828,9 +2229,60 @@
     </section>
   </main>
 
-  <script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+    import {
+      getAuth,
+      signInAnonymously,
+      signInWithEmailAndPassword,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      collection,
+      query,
+      where,
+      orderBy,
+      limit,
+      getDoc,
+      getDocs,
+      addDoc,
+      deleteDoc,
+      runTransaction,
+      writeBatch,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+
     (() => {
       "use strict";
+
+      /* =========================================
+         Firebase 設定（Spark 無料プラン）
+         ========================================= */
+      const FIREBASE_CONFIG = {
+        apiKey: "AIzaSyDLw18gUOfE0fD4uTYjOXPrykKfsm2Wcfk",
+        authDomain: "omikuji-2027-muu.firebaseapp.com",
+        projectId: "omikuji-2027-muu",
+        storageBucket: "omikuji-2027-muu.firebasestorage.app",
+        messagingSenderId: "603141861185",
+        appId: "1:603141861185:web:4abb36c14f09b410187bc0"
+      };
+
+      const YEAR_KEY = "2027";
+      const ADMIN_PASSWORD = "1234";
+      const ADMIN_AUTH_EMAIL = "admin@omikuji2027.local";
+      const ADMIN_AUTH_SECRET = "Omikuji2027#1234";
+
+      // メインアプリ（匿名認証）
+      const app = initializeApp(FIREBASE_CONFIG);
+      const auth = getAuth(app);
+      const db = getFirestore(app);
+
+      // Admin用セカンダリアプリ（一般ユーザーの匿名セッションを壊さない）
+      const adminApp = initializeApp(FIREBASE_CONFIG, "admin");
+      const adminAuth = getAuth(adminApp);
+      const adminDb = getFirestore(adminApp);
 
       /* =========================================
          定数・50本ロット定義（番号付き配列）
@@ -1840,11 +2292,9 @@
       const SHAKE_COOLDOWN_MS = 320;
       const ACCEL_THRESHOLD = 12.2;
       const GRAVITY_DELTA_THRESHOLD = 14.5;
-      const ADMIN_PASSWORD = "1234";
 
       const STORAGE_KEYS = {
-        usedIds: "omikuji_2027_lot_used_v1",
-        deviceResult: "omikuji_2027_device_result_v1"
+        deviceResultCache: "omikuji_2027_device_cache_v2"
       };
 
       // 全50本ロット（大吉8 / 中吉11 / 吉12 / 小吉9 / 末吉6 / 凶4）
@@ -2153,122 +2603,194 @@
       ];
 
       /* =========================================
-         localStorage ロット・履歴管理
+         Firebase 匿名認証＆Firestore ヘルパー
          ========================================= */
-      function loadUsedIds() {
-        try {
-          const raw = localStorage.getItem(STORAGE_KEYS.usedIds);
-          if (!raw) return [];
-          const parsed = JSON.parse(raw);
-          if (!Array.isArray(parsed)) return [];
-          const seen = new Set();
-          const valid = [];
-          for (const v of parsed) {
-            const n = Number(v);
-            if (Number.isInteger(n) && n >= 1 && n <= TOTAL_LOT_COUNT && !seen.has(n)) {
-              seen.add(n);
-              valid.push(n);
+      let visitorUid = null;
+      let authReadyPromise = null;
+      let cachedDeviceResult = loadLocalCache();
+      let cachedBoardItems = [];
+      let boardFilterRank = "すべて";
+      let lastRenderedFortune = null;
+
+      function ensureVisitorAuth() {
+        if (!authReadyPromise) {
+          authReadyPromise = (async () => {
+            try {
+              if (auth.currentUser) {
+                visitorUid = auth.currentUser.uid;
+              } else {
+                const cred = await signInAnonymously(auth);
+                visitorUid = cred.user.uid;
+              }
+              return visitorUid;
+            } catch (err) {
+              console.error("Anonymous auth failed:", err);
+              authReadyPromise = null;
+              throw err;
             }
-          }
-          return valid;
-        } catch (_) {
-          return [];
+          })();
         }
+        return authReadyPromise;
       }
 
-      function saveUsedIds(ids) {
-        try {
-          localStorage.setItem(STORAGE_KEYS.usedIds, JSON.stringify(ids));
-        } catch (_) {}
-      }
-
-      function loadDeviceResult() {
-        try {
-          const raw = localStorage.getItem(STORAGE_KEYS.deviceResult);
-          if (!raw) return null;
-          const parsed = JSON.parse(raw);
-          const itemNo = Number(parsed && (parsed.no ?? parsed.id));
-          if (!parsed || !Number.isInteger(itemNo) || itemNo < 1 || itemNo > TOTAL_LOT_COUNT) {
-            return null;
+      function normalizeResult(raw, fallbackDrawnAt = "") {
+        const itemNo = Number(raw && (raw.no ?? raw.id));
+        if (!Number.isInteger(itemNo) || itemNo < 1 || itemNo > TOTAL_LOT_COUNT) return null;
+        const base = OMIKUJI_LOT.find((entry) => entry.no === itemNo) || {};
+        let drawnAtStr = fallbackDrawnAt;
+        if (raw.drawnAt) {
+          if (typeof raw.drawnAt.toDate === "function") {
+            drawnAtStr = raw.drawnAt.toDate().toISOString();
+          } else if (typeof raw.drawnAt === "string") {
+            drawnAtStr = raw.drawnAt;
           }
-          // 最新LOTデータから不足フィールドを補完（旧形式からの後方互換）
-          const latest = OMIKUJI_LOT.find((entry) => entry.no === itemNo);
-          if (!latest) return null;
-          return {
-            no: latest.no,
-            id: latest.no,
-            rank: latest.rank,
-            special: latest.special,
-            title: latest.title,
-            summary: latest.summary,
-            action: latest.action,
-            avoid: latest.avoid,
-            lucky: latest.lucky,
-            note: latest.note,
-            theme: latest.theme,
-            drawnAt: parsed.drawnAt || ""
-          };
+        }
+        return {
+          no: itemNo,
+          id: itemNo,
+          rank: raw.rank || base.rank || "吉",
+          special: raw.special !== undefined ? raw.special : (base.special || ""),
+          title: raw.title || base.title || "",
+          summary: raw.summary || base.summary || "",
+          action: raw.action || base.action || "",
+          avoid: raw.avoid || base.avoid || "",
+          lucky: raw.lucky || base.lucky || "",
+          note: raw.note || base.note || "",
+          theme: raw.theme || base.theme || "amber",
+          drawnAt: drawnAtStr
+        };
+      }
+
+      function loadLocalCache() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEYS.deviceResultCache);
+          if (!raw) return null;
+          return normalizeResult(JSON.parse(raw));
         } catch (_) {
           return null;
         }
       }
 
-      function saveDeviceResult(result) {
+      function saveLocalCache(result) {
+        cachedDeviceResult = result;
         try {
-          localStorage.setItem(STORAGE_KEYS.deviceResult, JSON.stringify(result));
+          if (result) {
+            localStorage.setItem(STORAGE_KEYS.deviceResultCache, JSON.stringify(result));
+          } else {
+            localStorage.removeItem(STORAGE_KEYS.deviceResultCache);
+          }
         } catch (_) {}
       }
 
-      function clearDeviceResult() {
+      async function fetchDeviceResultFromServer() {
+        const uid = await ensureVisitorAuth();
+        const snap = await getDoc(doc(db, "devices", uid));
+        if (!snap.exists()) {
+          saveLocalCache(null);
+          return null;
+        }
+        const data = snap.data();
+        if (data.year !== YEAR_KEY || !data.result) {
+          saveLocalCache(null);
+          return null;
+        }
+        const drawnAtIso = data.drawnAt && typeof data.drawnAt.toDate === "function"
+          ? data.drawnAt.toDate().toISOString()
+          : "";
+        const norm = normalizeResult(data.result, drawnAtIso);
+        saveLocalCache(norm);
+        return norm;
+      }
+
+      async function drawFromFirestoreAtomic() {
+        const uid = await ensureVisitorAuth();
+        const deviceRef = doc(db, "devices", uid);
+
+        // 先に既存記録を確認（1端末1回）
+        const existingSnap = await getDoc(deviceRef);
+        if (existingSnap.exists() && existingSnap.data().year === YEAR_KEY && existingSnap.data().result) {
+          const d = existingSnap.data();
+          const dt = d.drawnAt && typeof d.drawnAt.toDate === "function" ? d.drawnAt.toDate().toISOString() : "";
+          const norm = normalizeResult(d.result, dt);
+          saveLocalCache(norm);
+          return { result: norm, alreadyDrawn: true };
+        }
+
+        // 未消化の棒を1回取得
+        const undrawnQuery = query(
+          collection(db, "pools", YEAR_KEY, "sticks"),
+          where("drawn", "==", false)
+        );
+        const undrawnSnap = await getDocs(undrawnQuery);
+        if (undrawnSnap.empty) {
+          return { result: null, emptyPool: true };
+        }
+
+        // 候補をシャッフルして runTransaction で原子的に確保
+        const candidates = undrawnSnap.docs.map((d) => d.id);
+        for (let i = candidates.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [candidates[i], candidates[j]] = [candidates[j], candidates[i]];
+        }
+
+        for (let attempt = 0; attempt < Math.min(8, candidates.length); attempt++) {
+          const stickId = candidates[attempt];
+          const stickRef = doc(db, "pools", YEAR_KEY, "sticks", stickId);
+          try {
+            const outcome = await runTransaction(db, async (tx) => {
+              const devDoc = await tx.get(deviceRef);
+              if (devDoc.exists() && devDoc.data().year === YEAR_KEY && devDoc.data().result) {
+                const d = devDoc.data();
+                const dt = d.drawnAt && typeof d.drawnAt.toDate === "function" ? d.drawnAt.toDate().toISOString() : "";
+                return { result: normalizeResult(d.result, dt), alreadyDrawn: true };
+              }
+              const sDoc = await tx.get(stickRef);
+              if (!sDoc.exists() || sDoc.data().drawn === true) {
+                return { retry: true };
+              }
+              const sData = sDoc.data();
+              const cleanResult = {
+                no: sData.no,
+                rank: sData.rank,
+                special: sData.special || "",
+                title: sData.title,
+                summary: sData.summary,
+                action: sData.action,
+                avoid: sData.avoid,
+                lucky: sData.lucky,
+                note: sData.note,
+                theme: sData.theme
+              };
+              tx.update(stickRef, {
+                drawn: true,
+                drawnAt: serverTimestamp(),
+                drawnBy: uid
+              });
+              tx.set(deviceRef, {
+                year: YEAR_KEY,
+                no: sData.no,
+                result: cleanResult,
+                drawnAt: serverTimestamp()
+              });
+              return { result: { ...cleanResult, id: cleanResult.no, drawnAt: new Date().toISOString() }, alreadyDrawn: false };
+            });
+
+            if (outcome && !outcome.retry && outcome.result) {
+              saveLocalCache(outcome.result);
+              return outcome;
+            }
+          } catch (err) {
+            console.warn("Transaction retry:", attempt, err);
+          }
+        }
+
+        throw new Error("DRAW_CONFLICT");
+      }
+
+      function formatDateTime(isoOrTs) {
         try {
-          localStorage.removeItem(STORAGE_KEYS.deviceResult);
-        } catch (_) {}
-      }
-
-      function clearAllLotData() {
-        try {
-          localStorage.removeItem(STORAGE_KEYS.usedIds);
-          localStorage.removeItem(STORAGE_KEYS.deviceResult);
-        } catch (_) {}
-      }
-
-      function getAvailableLotItems() {
-        const usedSet = new Set(loadUsedIds());
-        return OMIKUJI_LOT.filter((item) => !usedSet.has(item.no));
-      }
-
-      function drawFromLot() {
-        const usedIds = loadUsedIds();
-        const usedSet = new Set(usedIds);
-        const available = OMIKUJI_LOT.filter((item) => !usedSet.has(item.no));
-        if (available.length === 0) return null;
-
-        const chosen = available[Math.floor(Math.random() * available.length)];
-        const result = {
-          no: chosen.no,
-          id: chosen.no,
-          rank: chosen.rank,
-          special: chosen.special,
-          title: chosen.title,
-          summary: chosen.summary,
-          action: chosen.action,
-          avoid: chosen.avoid,
-          lucky: chosen.lucky,
-          note: chosen.note,
-          theme: chosen.theme,
-          drawnAt: new Date().toISOString()
-        };
-
-        usedIds.push(chosen.no);
-        saveUsedIds(usedIds);
-        saveDeviceResult(result);
-        return result;
-      }
-
-      function formatDateTime(isoString) {
-        try {
-          const d = new Date(isoString);
-          if (Number.isNaN(d.getTime())) return "";
+          const d = isoOrTs && typeof isoOrTs.toDate === "function" ? isoOrTs.toDate() : new Date(isoOrTs);
+          if (!d || Number.isNaN(d.getTime())) return "";
           const pad = (n) => String(n).padStart(2, "0");
           return `${d.getFullYear()}/${pad(d.getMonth() + 1)}/${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
         } catch (_) {
@@ -2282,13 +2804,33 @@
       const screenOpening = document.getElementById("screen-opening");
       const screenShake = document.getElementById("screen-shake");
       const screenResult = document.getElementById("screen-result");
+      const screenBoard = document.getElementById("screen-board");
       const screenAdmin = document.getElementById("screen-admin");
 
       const openingFooter = document.getElementById("opening-footer");
       const openingNote = document.getElementById("opening-note");
       const btnStart = document.getElementById("btn-start");
+      const btnOpenBoardHome = document.getElementById("btn-open-board-home");
       const btnTapShake = document.getElementById("btn-tap-shake");
       const btnBackHome = document.getElementById("btn-back-home");
+      const btnOpenBoardResult = document.getElementById("btn-open-board-result");
+
+      const resolutionForm = document.getElementById("resolution-form");
+      const resNicknameInput = document.getElementById("res-nickname");
+      const resTextInput = document.getElementById("res-text");
+      const resCharCount = document.getElementById("res-char-count");
+      const btnSubmitResolution = document.getElementById("btn-submit-resolution");
+      const resStatus = document.getElementById("res-status");
+
+      const boardFilterRow = document.getElementById("board-filter-row");
+      const boardCount = document.getElementById("board-count");
+      const btnBoardRefresh = document.getElementById("btn-board-refresh");
+      const boardList = document.getElementById("board-list");
+      const btnBoardBack = document.getElementById("btn-board-back");
+
+      const adminResHeading = document.getElementById("admin-res-heading");
+      const adminResList = document.getElementById("admin-res-list");
+      const btnResetResolutions = document.getElementById("btn-reset-resolutions");
 
       const soundToggle = document.getElementById("sound-toggle");
       const iconSoundOn = document.getElementById("icon-sound-on");
@@ -2747,6 +3289,7 @@
           opening: screenOpening,
           shake: screenShake,
           result: screenResult,
+          board: screenBoard,
           admin: screenAdmin
         };
         const prev = map[currentScreen];
@@ -2759,20 +3302,16 @@
 
         next.classList.add("is-active");
         currentScreen = targetName;
+        if (targetName === "result") {
+          screenResult.scrollTop = 0;
+        }
       }
 
       function updateOpeningNotice() {
-        const saved = loadDeviceResult();
-        const remaining = getAvailableLotItems().length;
         openingNote.classList.remove("is-warning");
-
-        if (saved) {
+        if (cachedDeviceResult) {
           openingNote.textContent = "※この端末ではすでにおみくじを引いています";
           btnStart.textContent = "結果を見る";
-        } else if (remaining <= 0) {
-          openingNote.textContent = "※現在すべてのおみくじが出終わりました（残り0本）";
-          openingNote.classList.add("is-warning");
-          btnStart.textContent = "おみくじを引く";
         } else {
           openingNote.textContent = "※音と振動をオンにしてお楽しみください";
           btnStart.textContent = "おみくじを引く";
@@ -2783,13 +3322,13 @@
          結果表示・振る処理
          ========================================= */
       function renderFortune(result, isRevisit = false) {
+        lastRenderedFortune = result;
         const itemNo = result.no ?? result.id;
         const numText = `第${itemNo}番`;
         const theme = result.theme || "amber";
 
         resultCardGlow.setAttribute("data-theme", theme);
         resultCard.setAttribute("data-theme", theme);
-        resultCard.scrollTop = 0;
 
         stickNum.textContent = numText;
         resultNumber.textContent = numText;
@@ -2812,11 +3351,13 @@
         resultAvoid.textContent = result.avoid || "";
         resultLucky.textContent = result.lucky || "";
 
-        // 裏書は初期状態で閉じる
         resultNote.textContent = result.note || "";
         resultNote.hidden = true;
         btnUragakiToggle.setAttribute("aria-expanded", "false");
         btnUragakiToggle.textContent = "裏書をそっと覗く";
+
+        resStatus.textContent = "";
+        resStatus.classList.remove("is-error");
 
         revisitNotice.hidden = !isRevisit;
         const formatted = formatDateTime(result.drawnAt);
@@ -2882,24 +3423,39 @@
         }
       }
 
-      function completeShakeAndReveal() {
+      async function completeShakeAndReveal() {
         isAnimatingResult = true;
         btnTapShake.disabled = true;
+        shakeInstruction.textContent = "御神籤を授かっています…";
+        shakeSubhint.textContent = "少々お待ちください";
 
-        // 念のため既存履歴があればそれを優先
-        const existing = loadDeviceResult();
-        const fortune = existing || drawFromLot();
+        let drawOutcome = null;
+        try {
+          drawOutcome = await drawFromFirestoreAtomic();
+        } catch (err) {
+          console.error("Draw failed:", err);
+          isAnimatingResult = false;
+          btnTapShake.disabled = false;
+          shakeCount = SHAKE_TARGET - 1;
+          updateProgressUI();
+          shakeInstruction.textContent = "通信が混み合っています";
+          shakeSubhint.textContent = "もう一度タップして引いてください";
+          return;
+        }
 
-        if (!fortune) {
+        if (!drawOutcome || drawOutcome.emptyPool || !drawOutcome.result) {
           isAnimatingResult = false;
           updateOpeningNotice();
+          openingNote.textContent = "※現在すべてのおみくじが出終わりました（残り0本）";
+          openingNote.classList.add("is-warning");
           showScreen("opening");
           return;
         }
 
-        renderFortune(fortune, Boolean(existing));
+        const fortune = drawOutcome.result;
+        renderFortune(fortune, Boolean(drawOutcome.alreadyDrawn));
         shakeInstruction.textContent = "おみくじが出ます…！";
-        shakeSubhint.textContent = `第${fortune.id}番`;
+        shakeSubhint.textContent = `第${fortune.no}番`;
 
         playShakeSound(1.2);
         vibrateDevice([40, 40, 100]);
@@ -2957,6 +3513,188 @@
       }
 
       /* =========================================
+         抱負投稿・みんなの抱負ボード（XSS完全対策・onSnapshot不使用）
+         ========================================= */
+      resTextInput.addEventListener("input", () => {
+        resCharCount.textContent = `${resTextInput.value.length} / 120`;
+      });
+
+      resolutionForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        resStatus.classList.remove("is-error");
+
+        const activeFortune = lastRenderedFortune || cachedDeviceResult;
+        if (!activeFortune) {
+          resStatus.textContent = "先におみくじを引いてください";
+          resStatus.classList.add("is-error");
+          return;
+        }
+
+        const nickname = resNicknameInput.value.trim().slice(0, 20) || "名無しの参拝者";
+        const text = resTextInput.value.trim();
+        if (!text) {
+          resStatus.textContent = "今年の抱負を入力してください";
+          resStatus.classList.add("is-error");
+          return;
+        }
+        if (text.length > 120) {
+          resStatus.textContent = "120文字以内で入力してください";
+          resStatus.classList.add("is-error");
+          return;
+        }
+
+        btnSubmitResolution.disabled = true;
+        resStatus.textContent = "絵馬に奉納しています…";
+
+        try {
+          const uid = await ensureVisitorAuth();
+          await addDoc(collection(db, "resolutions"), {
+            year: YEAR_KEY,
+            nickname,
+            text,
+            rank: activeFortune.rank,
+            no: activeFortune.no,
+            deviceId: uid,
+            createdAt: serverTimestamp()
+          });
+          resTextInput.value = "";
+          resCharCount.textContent = "0 / 120";
+          resStatus.textContent = "絵馬に奉納しました！「みんなの抱負ボード」で見られます。";
+        } catch (err) {
+          console.error("Resolution submit failed:", err);
+          resStatus.textContent = "奉納に失敗しました。通信環境をご確認ください。";
+          resStatus.classList.add("is-error");
+        } finally {
+          btnSubmitResolution.disabled = false;
+        }
+      });
+
+      function renderBoardItems() {
+        boardList.replaceChildren();
+        const filtered = boardFilterRank === "すべて"
+          ? cachedBoardItems
+          : cachedBoardItems.filter((item) => item.rank === boardFilterRank);
+
+        boardCount.textContent = boardFilterRank === "すべて"
+          ? `最新 ${filtered.length} 件`
+          : `${boardFilterRank}: ${filtered.length} 件`;
+
+        if (filtered.length === 0) {
+          const empty = document.createElement("div");
+          empty.className = "board-empty";
+          empty.textContent = boardFilterRank === "すべて"
+            ? "まだ奉納された絵馬がありません。最初の抱負を書いてみませんか？"
+            : `「${boardFilterRank}」の絵馬はまだありません。`;
+          boardList.appendChild(empty);
+          return;
+        }
+
+        const frag = document.createDocumentFragment();
+        for (const item of filtered) {
+          const card = document.createElement("article");
+          card.className = "ema-card";
+
+          const hole = document.createElement("span");
+          hole.className = "ema-hole";
+          hole.setAttribute("aria-hidden", "true");
+          card.appendChild(hole);
+
+          const top = document.createElement("div");
+          top.className = "ema-top";
+
+          const leftGroup = document.createElement("span");
+          leftGroup.style.display = "inline-flex";
+          leftGroup.style.alignItems = "center";
+          leftGroup.style.gap = "5px";
+
+          const pill = document.createElement("span");
+          pill.className = "ema-rank-pill";
+          pill.setAttribute("data-rank", item.rank || "吉");
+          pill.textContent = item.rank || "吉";
+          leftGroup.appendChild(pill);
+
+          const noSpan = document.createElement("span");
+          noSpan.style.fontWeight = "700";
+          noSpan.style.color = "#5b3b23";
+          noSpan.textContent = `第${item.no}番`;
+          leftGroup.appendChild(noSpan);
+
+          top.appendChild(leftGroup);
+
+          const dateSpan = document.createElement("span");
+          dateSpan.className = "ema-date";
+          dateSpan.textContent = formatDateTime(item.createdAt);
+          top.appendChild(dateSpan);
+
+          card.appendChild(top);
+
+          // XSS対策：textContentのみで描画
+          const textP = document.createElement("p");
+          textP.className = "ema-text";
+          textP.textContent = item.text || "";
+          card.appendChild(textP);
+
+          const nickP = document.createElement("p");
+          nickP.className = "ema-nick";
+          nickP.textContent = `— ${item.nickname || "名無しの参拝者"}`;
+          card.appendChild(nickP);
+
+          frag.appendChild(card);
+        }
+        boardList.appendChild(frag);
+      }
+
+      async function loadBoardFromServer() {
+        boardCount.textContent = "読み込み中…";
+        btnBoardRefresh.disabled = true;
+        try {
+          await ensureVisitorAuth();
+          const q = query(
+            collection(db, "resolutions"),
+            where("year", "==", YEAR_KEY),
+            orderBy("createdAt", "desc"),
+            limit(50)
+          );
+          const snap = await getDocs(q);
+          cachedBoardItems = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+          renderBoardItems();
+        } catch (err) {
+          console.error("Board load failed:", err);
+          boardCount.textContent = "取得エラー";
+          boardList.replaceChildren();
+          const errBox = document.createElement("div");
+          errBox.className = "board-empty";
+          errBox.textContent = "抱負の読み込みに失敗しました。更新ボタンでお試しください。";
+          boardList.appendChild(errBox);
+        } finally {
+          btnBoardRefresh.disabled = false;
+        }
+      }
+
+      async function openBoardScreen() {
+        showScreen("board");
+        await loadBoardFromServer();
+      }
+
+      boardFilterRow.addEventListener("click", (e) => {
+        const btn = e.target.closest(".board-chip");
+        if (!btn) return;
+        boardFilterRank = btn.getAttribute("data-filter") || "すべて";
+        boardFilterRow.querySelectorAll(".board-chip").forEach((c) => {
+          c.classList.toggle("is-active", c === btn);
+        });
+        renderBoardItems();
+      });
+
+      btnBoardRefresh.addEventListener("click", loadBoardFromServer);
+      btnOpenBoardHome.addEventListener("click", openBoardScreen);
+      btnOpenBoardResult.addEventListener("click", openBoardScreen);
+      btnBoardBack.addEventListener("click", () => {
+        updateOpeningNotice();
+        showScreen("opening");
+      });
+
+      /* =========================================
          Admin 画面ロジック（#admin / ?admin=1）
          ========================================= */
       function isAdminRoute() {
@@ -2965,36 +3703,125 @@
         return hashMatch || queryMatch;
       }
 
-      function renderAdminPanel() {
-        const available = getAvailableLotItems();
-        const remaining = available.length;
-        adminRemaining.textContent = `残り ${remaining} / ${TOTAL_LOT_COUNT} 本`;
-        adminProgressFill.style.width = `${(remaining / TOTAL_LOT_COUNT) * 100}%`;
+      function renderAdminResolutions(docs) {
+        adminResHeading.textContent = `抱負投稿一覧（${docs.length}件）`;
+        adminResList.replaceChildren();
+        if (docs.length === 0) {
+          const empty = document.createElement("p");
+          empty.className = "admin-stat-sub";
+          empty.textContent = "投稿はありません";
+          adminResList.appendChild(empty);
+          return;
+        }
 
-        const counts = { "大吉": 0, "中吉": 0, "吉": 0, "小吉": 0, "末吉": 0, "凶": 0 };
-        available.forEach((item) => {
-          if (counts[item.rank] !== undefined) counts[item.rank] += 1;
-        });
-        adminRankChips.innerHTML = Object.entries(counts)
-          .map(([rank, cnt]) => `<span class="admin-chip">${rank}: ${cnt}</span>`)
-          .join("");
+        const frag = document.createDocumentFragment();
+        for (const rowDoc of docs) {
+          const item = rowDoc.data();
+          const row = document.createElement("div");
+          row.className = "admin-res-row";
 
-        const saved = loadDeviceResult();
-        if (saved) {
-          const dt = formatDateTime(saved.drawnAt);
-          adminDeviceStatus.textContent = `引換済み（第${saved.no}番・${saved.rank}${dt ? `・${dt}` : ""}）`;
-        } else {
-          adminDeviceStatus.textContent = "未引換";
+          const content = document.createElement("div");
+          content.style.minWidth = "0";
+          content.style.flex = "1";
+
+          const meta = document.createElement("p");
+          meta.className = "admin-res-meta";
+          meta.textContent = `${item.rank || "吉"}・第${item.no || "?"}番 / ${item.nickname || "名無しの参拝者"}`;
+          content.appendChild(meta);
+
+          const text = document.createElement("p");
+          text.className = "admin-res-text";
+          text.textContent = item.text || "";
+          content.appendChild(text);
+
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "admin-del-btn";
+          delBtn.textContent = "削除";
+          delBtn.addEventListener("click", async () => {
+            delBtn.disabled = true;
+            try {
+              await deleteDoc(doc(adminDb, "resolutions", rowDoc.id));
+              adminFeedback.textContent = "抱負を1件削除しました。";
+              await refreshAdminPanel();
+            } catch (err) {
+              console.error("Delete resolution failed:", err);
+              adminFeedback.textContent = "削除に失敗しました。";
+              delBtn.disabled = false;
+            }
+          });
+
+          row.appendChild(content);
+          row.appendChild(delBtn);
+          frag.appendChild(row);
+        }
+        adminResList.appendChild(frag);
+      }
+
+      async function refreshAdminPanel() {
+        adminRemaining.textContent = "読み込み中…";
+        try {
+          const sticksSnap = await getDocs(collection(adminDb, "pools", YEAR_KEY, "sticks"));
+          const counts = { "大吉": 0, "中吉": 0, "吉": 0, "小吉": 0, "末吉": 0, "凶": 0 };
+          let remaining = 0;
+
+          sticksSnap.forEach((d) => {
+            const data = d.data();
+            if (data.drawn === false) {
+              remaining += 1;
+              if (counts[data.rank] !== undefined) counts[data.rank] += 1;
+            }
+          });
+
+          if (sticksSnap.empty) {
+            adminRemaining.textContent = "未初期化（0 / 50 本）";
+            adminProgressFill.style.width = "0%";
+          } else {
+            adminRemaining.textContent = `残り ${remaining} / ${TOTAL_LOT_COUNT} 本`;
+            adminProgressFill.style.width = `${(remaining / TOTAL_LOT_COUNT) * 100}%`;
+          }
+
+          adminRankChips.replaceChildren();
+          Object.entries(counts).forEach(([rank, cnt]) => {
+            const chip = document.createElement("span");
+            chip.className = "admin-chip";
+            chip.textContent = `${rank}: ${cnt}`;
+            adminRankChips.appendChild(chip);
+          });
+
+          // この端末の引換状態
+          const uid = await ensureVisitorAuth();
+          const devSnap = await getDoc(doc(adminDb, "devices", uid));
+          if (devSnap.exists() && devSnap.data().year === YEAR_KEY && devSnap.data().result) {
+            const d = devSnap.data();
+            const dt = formatDateTime(d.drawnAt);
+            adminDeviceStatus.textContent = `引換済み（第${d.no}番・${d.result.rank}${dt ? `・${dt}` : ""}）`;
+          } else {
+            adminDeviceStatus.textContent = "未引換";
+          }
+
+          // 抱負投稿一覧（最新100件）
+          const resSnap = await getDocs(query(
+            collection(adminDb, "resolutions"),
+            where("year", "==", YEAR_KEY),
+            orderBy("createdAt", "desc"),
+            limit(100)
+          ));
+          renderAdminResolutions(resSnap.docs);
+        } catch (err) {
+          console.error("Admin refresh failed:", err);
+          adminRemaining.textContent = "読込エラー";
+          adminFeedback.textContent = "データ取得に失敗しました。";
         }
       }
 
       function openAdminScreen() {
         adminError.textContent = "";
         adminFeedback.textContent = "";
-        if (adminUnlocked) {
+        if (adminUnlocked && adminAuth.currentUser) {
           adminAuthForm.hidden = true;
           adminPanel.hidden = false;
-          renderAdminPanel();
+          refreshAdminPanel();
         } else {
           adminAuthForm.hidden = false;
           adminPanel.hidden = true;
@@ -3003,11 +3830,14 @@
         showScreen("admin");
       }
 
-      function closeAdminToHome() {
+      async function closeAdminToHome() {
         adminUnlocked = false;
         adminPasswordInput.value = "";
         adminError.textContent = "";
         adminFeedback.textContent = "";
+        try {
+          if (adminAuth.currentUser) await signOut(adminAuth);
+        } catch (_) {}
         const url = new URL(window.location.href);
         url.hash = "";
         if (url.searchParams.get("admin") === "1") {
@@ -3018,35 +3848,116 @@
         showScreen("opening");
       }
 
-      adminAuthForm.addEventListener("submit", (e) => {
+      adminAuthForm.addEventListener("submit", async (e) => {
         e.preventDefault();
         const entered = adminPasswordInput.value.trim();
-        if (entered === ADMIN_PASSWORD) {
-          adminUnlocked = true;
-          adminError.textContent = "";
-          adminAuthForm.hidden = true;
-          adminPanel.hidden = false;
-          renderAdminPanel();
-        } else {
+        if (entered !== ADMIN_PASSWORD) {
           adminUnlocked = false;
           adminError.textContent = "パスワードが正しくありません";
           adminPasswordInput.value = "";
           adminPasswordInput.focus();
+          return;
+        }
+        adminError.textContent = "認証中…";
+        try {
+          await signInWithEmailAndPassword(adminAuth, ADMIN_AUTH_EMAIL, ADMIN_AUTH_SECRET);
+          adminUnlocked = true;
+          adminError.textContent = "";
+          adminAuthForm.hidden = true;
+          adminPanel.hidden = false;
+          await refreshAdminPanel();
+        } catch (err) {
+          console.error("Admin auth error:", err);
+          adminUnlocked = false;
+          adminError.textContent = "管理者ログインに失敗しました";
         }
       });
 
-      btnResetDevice.addEventListener("click", () => {
-        clearDeviceResult();
-        renderAdminPanel();
-        updateOpeningNotice();
-        adminFeedback.textContent = "この端末の履歴をリセットしました（残り本数は維持）。";
+      btnResetDevice.addEventListener("click", async () => {
+        btnResetDevice.disabled = true;
+        adminFeedback.textContent = "リセット中…";
+        try {
+          const uid = await ensureVisitorAuth();
+          await deleteDoc(doc(adminDb, "devices", uid));
+          saveLocalCache(null);
+          updateOpeningNotice();
+          adminFeedback.textContent = "この端末の履歴をリセットしました（残り本数は維持）。";
+          await refreshAdminPanel();
+        } catch (err) {
+          console.error("Device reset failed:", err);
+          adminFeedback.textContent = "端末履歴のリセットに失敗しました。";
+        } finally {
+          btnResetDevice.disabled = false;
+        }
       });
 
-      btnResetLot.addEventListener("click", () => {
-        clearAllLotData();
-        renderAdminPanel();
-        updateOpeningNotice();
-        adminFeedback.textContent = "50本ロットと端末履歴を全リセットしました。";
+      btnResetLot.addEventListener("click", async () => {
+        btnResetLot.disabled = true;
+        adminFeedback.textContent = "50本ロットを初期化中…";
+        try {
+          // 1. 50本ロットを一括リセット/投入
+          const batch = writeBatch(adminDb);
+          for (const item of OMIKUJI_LOT) {
+            const stickRef = doc(adminDb, "pools", YEAR_KEY, "sticks", String(item.no));
+            batch.set(stickRef, {
+              no: item.no,
+              rank: item.rank,
+              special: item.special || "",
+              title: item.title,
+              summary: item.summary,
+              action: item.action,
+              avoid: item.avoid,
+              lucky: item.lucky,
+              note: item.note,
+              theme: item.theme,
+              drawn: false,
+              drawnAt: null,
+              drawnBy: ""
+            });
+          }
+          await batch.commit();
+
+          // 2. 全端末の引換記録を削除（チャンク分け）
+          const devSnap = await getDocs(collection(adminDb, "devices"));
+          const devDocs = devSnap.docs;
+          for (let i = 0; i < devDocs.length; i += 400) {
+            const delBatch = writeBatch(adminDb);
+            devDocs.slice(i, i + 400).forEach((d) => delBatch.delete(d.ref));
+            await delBatch.commit();
+          }
+
+          saveLocalCache(null);
+          updateOpeningNotice();
+          adminFeedback.textContent = "50本ロットと全端末履歴を初期化しました。";
+          await refreshAdminPanel();
+        } catch (err) {
+          console.error("Lot reset failed:", err);
+          adminFeedback.textContent = "ロット初期化に失敗しました。";
+        } finally {
+          btnResetLot.disabled = false;
+        }
+      });
+
+      btnResetResolutions.addEventListener("click", async () => {
+        btnResetResolutions.disabled = true;
+        adminFeedback.textContent = "抱負を全削除中…";
+        try {
+          const resSnap = await getDocs(collection(adminDb, "resolutions"));
+          const docs = resSnap.docs;
+          for (let i = 0; i < docs.length; i += 400) {
+            const delBatch = writeBatch(adminDb);
+            docs.slice(i, i + 400).forEach((d) => delBatch.delete(d.ref));
+            await delBatch.commit();
+          }
+          cachedBoardItems = [];
+          adminFeedback.textContent = `抱負 ${docs.length} 件をすべて削除しました。`;
+          await refreshAdminPanel();
+        } catch (err) {
+          console.error("Resolutions reset failed:", err);
+          adminFeedback.textContent = "抱負の全削除に失敗しました。";
+        } finally {
+          btnResetResolutions.disabled = false;
+        }
       });
 
       btnAdminBack.addEventListener("click", closeAdminToHome);
@@ -3069,23 +3980,27 @@
 
       btnStart.addEventListener("click", async () => {
         unlockAudioSync();
-
-        // すでにこの端末で引いている場合は抽選や筒画面をスキップして保存結果を表示
-        const saved = loadDeviceResult();
-        if (saved) {
-          playStartSound();
-          renderFortune(saved, true);
-          showScreen("result");
-          return;
-        }
-
-        // 在庫切れチェック
-        if (getAvailableLotItems().length <= 0) {
-          updateOpeningNotice();
-          return;
-        }
-
         playStartSound();
+        btnStart.disabled = true;
+
+        try {
+          // サーバー上の端末履歴を確認（1端末1回制限）
+          const serverResult = await fetchDeviceResultFromServer();
+          if (serverResult) {
+            renderFortune(serverResult, true);
+            showScreen("result");
+            return;
+          }
+        } catch (err) {
+          console.warn("Device check fallback:", err);
+          if (cachedDeviceResult) {
+            renderFortune(cachedDeviceResult, true);
+            showScreen("result");
+            return;
+          }
+        } finally {
+          btnStart.disabled = false;
+        }
 
         if (typeof DeviceMotionEvent !== "undefined" && typeof DeviceMotionEvent.requestPermission === "function") {
           try {
@@ -3160,6 +4075,12 @@
       initParticles();
       updateOpeningNotice();
       requestAnimationFrame(tickParticles);
+
+      // バックグラウンドで匿名認証＋既存履歴チェック
+      ensureVisitorAuth()
+        .then(() => fetchDeviceResultFromServer())
+        .then(() => updateOpeningNotice())
+        .catch(() => {});
 
       if (isAdminRoute()) {
         openingFooter.classList.add("is-ready");

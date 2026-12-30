@@ -1,0 +1,32 @@
+{
+  "firestore": {
+    "rules": "firestore.rules",
+    "indexes": "firestore.indexes.json"
+  },
+  "auth": {
+    "providers": {
+      "anonymous": true,
+      "emailPassword": true
+    }
+  },
+  "hosting": {
+    "public": ".",
+    "ignore": [
+      "firebase.json",
+      ".firebaserc",
+      "firestore.rules",
+      "firestore.indexes.json",
+      ".git",
+      ".git/**",
+      ".firebase",
+      ".firebase/**",
+      ".*/**",
+      "**/.*",
+      "**/node_modules/**",
+      "*.md",
+      "scripts/**"
+    ],
+    "cleanUrls": true,
+    "trailingSlash": false
+  }
+}
