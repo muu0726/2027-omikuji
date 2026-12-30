@@ -446,30 +446,6 @@
       animation-delay: calc(0.28s + var(--i) * 0.14s);
     }
 
-    .hanko-seal {
-      position: absolute;
-      left: clamp(-28px, -7vw, -16px);
-      bottom: 4px;
-      width: clamp(34px, 9.5vw, 44px);
-      height: clamp(34px, 9.5vw, 44px);
-      border: 2px solid #e04a3a;
-      border-radius: 5px;
-      background: rgba(190, 32, 26, 0.9);
-      color: #ffefe2;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      writing-mode: vertical-rl;
-      font-size: clamp(0.68rem, 2.7vw, 0.8rem);
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      line-height: 1;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(255, 238, 224, 0.3);
-      opacity: 0;
-      transform: scale(1.9) rotate(-14deg);
-      animation: stampIn 0.38s cubic-bezier(0.17, 0.89, 0.32, 1.28) forwards 1.85s;
-    }
-
     .opening-subtitle {
       font-size: clamp(0.84rem, 3.6vw, 1rem);
       letter-spacing: 0.34em;
@@ -1110,50 +1086,19 @@
       color: var(--card-ink);
     }
 
-    /* 裏書（隠しテキスト）トグル */
-    .uragaki-wrap {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 5px;
-      margin-top: 1px;
-    }
-
-    .uragaki-toggle {
-      appearance: none;
-      border: 1px dashed var(--card-line);
-      background: var(--card-accent-soft);
-      color: var(--card-accent);
-      font-family: var(--font-serif);
-      font-size: clamp(0.68rem, 2.8vw, 0.74rem);
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      padding: 4px 12px;
+    .sensor-enable-btn {
+      background: rgba(74, 8, 18, 0.72);
+      border: 1px solid rgba(229, 185, 76, 0.65);
       border-radius: 999px;
+      color: var(--gold-light);
+      font-family: var(--font-serif);
+      font-size: 0.74rem;
+      letter-spacing: 0.08em;
+      padding: 4px 14px;
+      margin-top: 2px;
       cursor: pointer;
-      transition: transform 0.15s ease, background 0.2s ease;
     }
-    .uragaki-toggle:active {
-      transform: scale(0.96);
-    }
-
-    .uragaki-box {
-      width: 100%;
-      padding: 7px 10px;
-      border-radius: 6px;
-      border: 1px solid var(--card-line);
-      background: rgba(255, 252, 244, 0.86);
-      font-size: clamp(0.71rem, 2.9vw, 0.78rem);
-      line-height: 1.48;
-      color: var(--card-ink);
-      text-align: center;
-      letter-spacing: 0.02em;
-      animation: fadeSlideUp 0.28s ease forwards;
-    }
-    .uragaki-box[hidden] {
-      display: none;
-    }
+    .sensor-enable-btn[hidden] { display: none; }
 
     .result-drawn-at {
       font-size: 0.66rem;
@@ -1746,11 +1691,6 @@
       40% { opacity: 1; }
       100% { opacity: 1; clip-path: inset(-12% -12% -12% -12%); transform: scale(1) translateY(0); }
     }
-    @keyframes stampIn {
-      0% { opacity: 0; transform: scale(2.1) rotate(-22deg); }
-      65% { opacity: 1; transform: scale(0.92) rotate(-7deg); }
-      100% { opacity: 1; transform: scale(1) rotate(-9deg); }
-    }
     @keyframes fadeSlideDown { to { opacity: 1; transform: translateY(0); } }
     @keyframes fadeSlideUp { to { opacity: 1; transform: translateY(0); } }
     @keyframes phoneShakeGuide {
@@ -1886,7 +1826,6 @@
               <span class="title-char" style="--i:8">と</span>
               <span class="title-char" style="--i:9">う</span>
             </span>
-            <span class="hanko-seal" aria-hidden="true">迎春</span>
           </h1>
           <p class="opening-subtitle">新春 初運だめし</p>
         </div>
@@ -1904,6 +1843,7 @@
       <div class="shake-top">
         <h2 id="shake-instruction" class="shake-instruction">スマホを振って引こう！</h2>
         <p id="shake-subhint" class="shake-subhint">5回振るとおみくじが出ます</p>
+        <button id="btn-enable-sensor" class="sensor-enable-btn" type="button" hidden>センサーを有効にする</button>
         <div class="phone-guide" aria-hidden="true">
           <svg viewBox="0 0 72 60" fill="none">
             <g class="phone-arrow-up" stroke="#fff2b2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -2106,11 +2046,6 @@
             </div>
           </div>
 
-          <div class="uragaki-wrap">
-            <button id="btn-uragaki-toggle" class="uragaki-toggle" type="button" aria-expanded="false">裏書をそっと覗く</button>
-            <p id="result-note" class="uragaki-box" hidden></p>
-          </div>
-
           <p id="result-drawn-at" class="result-drawn-at" hidden></p>
         </article>
       </div>
@@ -2289,9 +2224,10 @@
          ========================================= */
       const TOTAL_LOT_COUNT = 50;
       const SHAKE_TARGET = 5;
-      const SHAKE_COOLDOWN_MS = 320;
-      const ACCEL_THRESHOLD = 12.2;
-      const GRAVITY_DELTA_THRESHOLD = 14.5;
+      const SHAKE_COOLDOWN_MS = 280;
+      const ACCEL_THRESHOLD = 7.5;
+      const LINEAR_LP_THRESHOLD = 6.8;
+      const GRAVITY_DEV_THRESHOLD = 6.5;
 
       const STORAGE_KEYS = {
         deviceResultCache: "omikuji_2027_device_cache_v2"
@@ -2839,6 +2775,7 @@
 
       const shakeInstruction = document.getElementById("shake-instruction");
       const shakeSubhint = document.getElementById("shake-subhint");
+      const btnEnableSensor = document.getElementById("btn-enable-sensor");
       const cylinderStage = document.getElementById("cylinder-stage");
       const cylinderWrap = document.getElementById("cylinder-wrap");
       const cylinderShadow = document.getElementById("cylinder-shadow");
@@ -2860,8 +2797,6 @@
       const resultAction = document.getElementById("result-action");
       const resultAvoid = document.getElementById("result-avoid");
       const resultLucky = document.getElementById("result-lucky");
-      const btnUragakiToggle = document.getElementById("btn-uragaki-toggle");
-      const resultNote = document.getElementById("result-note");
       const resultDrawnAt = document.getElementById("result-drawn-at");
 
       const adminAuthForm = document.getElementById("admin-auth-form");
@@ -2887,7 +2822,7 @@
       let shakeAlt = false;
       let motionListenerAttached = false;
       let sensorDenied = false;
-      let lastGravity = null;
+      let gravityLP = null;
       let isMuted = false;
       let adminUnlocked = false;
 
@@ -3351,11 +3286,6 @@
         resultAvoid.textContent = result.avoid || "";
         resultLucky.textContent = result.lucky || "";
 
-        resultNote.textContent = result.note || "";
-        resultNote.hidden = true;
-        btnUragakiToggle.setAttribute("aria-expanded", "false");
-        btnUragakiToggle.textContent = "裏書をそっと覗く";
-
         resStatus.textContent = "";
         resStatus.classList.remove("is-error");
 
@@ -3382,17 +3312,20 @@
         shakeCount = 0;
         isAnimatingResult = false;
         lastShakeAt = 0;
-        lastGravity = null;
+        gravityLP = null;
         cylinderStage.classList.remove("is-climax");
         cylinderWrap.classList.remove("is-shaking-a", "is-shaking-b", "is-final-shake", "is-ejecting");
         cylinderShadow.classList.remove("is-bounce");
         btnTapShake.disabled = false;
+        const canRequestPermission = typeof DeviceMotionEvent !== "undefined" && typeof DeviceMotionEvent.requestPermission === "function";
         if (sensorDenied) {
           shakeInstruction.textContent = "ボタンをタップして振ろう！";
           shakeSubhint.textContent = "筒をタップしても振れます（5回）";
+          btnEnableSensor.hidden = !canRequestPermission;
         } else {
           shakeInstruction.textContent = "スマホを振って引こう！";
           shakeSubhint.textContent = "5回振るとおみくじが出ます";
+          btnEnableSensor.hidden = true;
         }
         updateProgressUI();
       }
@@ -3480,6 +3413,8 @@
 
       /* =========================================
          加速度センサー（DeviceMotionEvent）
+         ローパスフィルタによる重力除去＋1G偏差で
+         iOS / Android のサンプルレート差を吸収
          ========================================= */
       function handleDeviceMotion(event) {
         if (currentScreen !== "shake" || isAnimatingResult) return;
@@ -3496,11 +3431,24 @@
           const gx = accG.x || 0;
           const gy = accG.y || 0;
           const gz = accG.z || 0;
-          if (lastGravity) {
-            const delta = Math.sqrt((gx - lastGravity.x) ** 2 + (gy - lastGravity.y) ** 2 + (gz - lastGravity.z) ** 2);
-            if (delta > GRAVITY_DELTA_THRESHOLD) triggered = true;
+          if (!gravityLP) {
+            // 初回イベントは重力ベクトル初期化のみ（誤発火防止）
+            gravityLP = { x: gx, y: gy, z: gz };
+          } else {
+            const alpha = 0.8;
+            gravityLP.x = alpha * gravityLP.x + (1 - alpha) * gx;
+            gravityLP.y = alpha * gravityLP.y + (1 - alpha) * gy;
+            gravityLP.z = alpha * gravityLP.z + (1 - alpha) * gz;
+            const lx = gx - gravityLP.x;
+            const ly = gy - gravityLP.y;
+            const lz = gz - gravityLP.z;
+            const linearMag = Math.sqrt(lx * lx + ly * ly + lz * lz);
+            const totalMag = Math.sqrt(gx * gx + gy * gy + gz * gz);
+            const devFrom1G = Math.abs(totalMag - 9.81);
+            if (linearMag > LINEAR_LP_THRESHOLD || devFrom1G > GRAVITY_DEV_THRESHOLD) {
+              triggered = true;
+            }
           }
-          lastGravity = { x: gx, y: gy, z: gz };
         }
 
         if (triggered) triggerShake("motion");
@@ -3981,6 +3929,22 @@
       btnStart.addEventListener("click", async () => {
         unlockAudioSync();
         playStartSound();
+
+        // iOS Safari 対策：あらゆる await より前に同期的に許可リクエストを開始する
+        let motionPermissionPromise = null;
+        const needsMotionPermission =
+          !cachedDeviceResult &&
+          typeof DeviceMotionEvent !== "undefined" &&
+          typeof DeviceMotionEvent.requestPermission === "function";
+
+        if (needsMotionPermission) {
+          try {
+            motionPermissionPromise = DeviceMotionEvent.requestPermission();
+          } catch (_) {
+            motionPermissionPromise = Promise.resolve("denied");
+          }
+        }
+
         btnStart.disabled = true;
 
         try {
@@ -4002,9 +3966,9 @@
           btnStart.disabled = false;
         }
 
-        if (typeof DeviceMotionEvent !== "undefined" && typeof DeviceMotionEvent.requestPermission === "function") {
+        if (motionPermissionPromise) {
           try {
-            const state = await DeviceMotionEvent.requestPermission();
+            const state = await motionPermissionPromise;
             if (state === "granted") {
               sensorDenied = false;
               attachMotionListener();
@@ -4014,6 +3978,9 @@
           } catch (_) {
             sensorDenied = true;
           }
+        } else if (typeof DeviceMotionEvent !== "undefined" && typeof DeviceMotionEvent.requestPermission === "function") {
+          // キャッシュあり想定でスキップしていたがサーバー上は未引換だった場合は再許可ボタンを出す
+          sensorDenied = true;
         } else if (typeof DeviceMotionEvent !== "undefined") {
           sensorDenied = false;
           attachMotionListener();
@@ -4023,6 +3990,25 @@
 
         resetShakeState();
         showScreen("shake");
+      });
+
+      // iOS で後からモーションセンサー許可を取り直す保険ボタン
+      btnEnableSensor.addEventListener("click", async () => {
+        unlockAudioSync();
+        if (typeof DeviceMotionEvent !== "undefined" && typeof DeviceMotionEvent.requestPermission === "function") {
+          try {
+            const state = await DeviceMotionEvent.requestPermission();
+            if (state === "granted") {
+              sensorDenied = false;
+              attachMotionListener();
+              resetShakeState();
+              return;
+            }
+          } catch (_) {}
+          sensorDenied = true;
+          shakeInstruction.textContent = "ボタンをタップして振ろう！";
+          shakeSubhint.textContent = "設定で動作許可がオフの場合はタップでお楽しみください";
+        }
       });
 
       btnTapShake.addEventListener("click", () => {
@@ -4048,13 +4034,6 @@
         playStartSound();
         updateOpeningNotice();
         showScreen("opening");
-      });
-
-      btnUragakiToggle.addEventListener("click", () => {
-        const isOpen = !resultNote.hidden;
-        resultNote.hidden = isOpen;
-        btnUragakiToggle.setAttribute("aria-expanded", String(!isOpen));
-        btnUragakiToggle.textContent = isOpen ? "裏書をそっと覗く" : "裏書を閉じる";
       });
 
       soundToggle.addEventListener("click", () => {
