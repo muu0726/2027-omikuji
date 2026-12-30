@@ -540,25 +540,23 @@
     }
 
     .board-filter-row {
-      display: flex;
-      gap: 5px;
-      overflow-x: auto;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
       padding-bottom: 2px;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
     }
-    .board-filter-row::-webkit-scrollbar { display: none; }
 
     .board-chip {
-      flex-shrink: 0;
-      padding: 4px 11px;
+      width: 100%;
+      padding: 5px 4px;
+      text-align: center;
       border-radius: 999px;
       border: 1px solid rgba(229, 185, 76, 0.5);
       background: rgba(74, 8, 18, 0.7);
       color: var(--gold-light);
       font-family: var(--font-serif);
       font-size: 0.74rem;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
       cursor: pointer;
     }
     .board-chip.is-active {

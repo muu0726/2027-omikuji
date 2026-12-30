@@ -107,7 +107,7 @@
     <!-- 画面2: 大型・木目調六角おみくじ筒画面 -->
     <section id="screen-shake" class="screen" aria-label="おみくじ筒">
       <div class="shake-top">
-        <h2 id="shake-instruction" class="shake-instruction">スマホを振って引こう！</h2>
+        <h2 id="shake-instruction" class="shake-instruction" tabindex="-1" data-focus-target>スマホを振って引こう！</h2>
         <p id="shake-subhint" class="shake-subhint">5回振るとおみくじが出ます</p>
         <button id="btn-enable-sensor" class="sensor-enable-btn" type="button" hidden>センサーを有効にする</button>
         <div class="phone-guide" aria-hidden="true">
@@ -245,7 +245,7 @@
     <!-- 演出画面: 5段階結果発表シーケンス（Stage 2〜5） -->
     <section id="screen-ceremony" class="screen" aria-label="おみくじ開封演出">
       <header class="ceremony-header">
-        <h2 id="ceremony-caption" class="ceremony-caption">五十番の棚を探しています</h2>
+        <h2 id="ceremony-caption" class="ceremony-caption" tabindex="-1" data-focus-target>五十番の棚を探しています</h2>
       </header>
 
       <div id="ceremony-stage" class="ceremony-stage">
@@ -254,7 +254,7 @@
           <div id="cabinet-grid" class="cabinet-grid"></div>
         </div>
 
-        <div id="ceremony-scroll" class="ceremony-scroll" data-theme="gold">
+        <div id="ceremony-scroll" class="ceremony-scroll" data-theme="gold" aria-hidden="true">
           <div class="scroll-roller"></div>
           <div class="scroll-paper">
             <div class="scroll-tie"></div>
@@ -347,7 +347,7 @@
 
           <div class="fortune-rank-wrap">
             <div class="fortune-rank-line">
-              <h2 id="result-rank" class="fortune-rank is-daikichi">大吉</h2>
+              <h2 id="result-rank" class="fortune-rank is-daikichi" tabindex="-1" data-focus-target>大吉</h2>
               <span id="yakuyoke-stamp" class="yakuyoke-stamp" hidden>厄除</span>
             </div>
           </div>
@@ -400,20 +400,20 @@
     <!-- 画面4: みんなの抱負ボード（絵馬・短冊風） -->
     <section id="screen-board" class="screen" aria-label="みんなの抱負ボード">
       <header class="board-header">
-        <h2 class="board-title">みんなの抱負ボード</h2>
+        <h2 class="board-title" tabindex="-1" data-focus-target>みんなの抱負ボード</h2>
         <p class="board-subtitle">令和九年 丁未・参拝者の絵馬</p>
       </header>
 
       <div class="board-controls">
         <div id="board-filter-row" class="board-filter-row" role="tablist" aria-label="運勢で絞り込む">
-          <button class="board-chip is-active" type="button" data-filter="すべて">すべて</button>
-          <button class="board-chip" type="button" data-filter="大吉">大吉</button>
-          <button class="board-chip" type="button" data-filter="中吉">中吉</button>
-          <button class="board-chip" type="button" data-filter="吉">吉</button>
-          <button class="board-chip" type="button" data-filter="小吉">小吉</button>
-          <button class="board-chip" type="button" data-filter="末吉">末吉</button>
-          <button class="board-chip" type="button" data-filter="凶">凶</button>
-          <button class="board-chip" type="button" data-filter="大凶">大凶</button>
+          <button class="board-chip is-active" type="button" role="tab" aria-selected="true" data-filter="すべて">すべて</button>
+          <button class="board-chip" type="button" role="tab" aria-selected="false" data-filter="大吉">大吉</button>
+          <button class="board-chip" type="button" role="tab" aria-selected="false" data-filter="中吉">中吉</button>
+          <button class="board-chip" type="button" role="tab" aria-selected="false" data-filter="吉">吉</button>
+          <button class="board-chip" type="button" role="tab" aria-selected="false" data-filter="小吉">小吉</button>
+          <button class="board-chip" type="button" role="tab" aria-selected="false" data-filter="末吉">末吉</button>
+          <button class="board-chip" type="button" role="tab" aria-selected="false" data-filter="凶">凶</button>
+          <button class="board-chip" type="button" role="tab" aria-selected="false" data-filter="大凶">大凶</button>
         </div>
         <div class="board-meta-row">
           <span id="board-count">読み込み待機中</span>
@@ -433,7 +433,7 @@
       <div class="admin-card">
         <header class="admin-header">
           <span class="admin-badge">ADMIN</span>
-          <h2 class="admin-title">おみくじ管理画面</h2>
+          <h2 class="admin-title" tabindex="-1" data-focus-target>おみくじ管理画面</h2>
         </header>
 
         <form id="admin-auth-form" class="admin-auth-form" novalidate>

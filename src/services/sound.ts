@@ -306,6 +306,16 @@ export class SoundEngine {
     }
   }
 
+  private holdAudioParam(param: AudioParam, now: number, fallbackValue: number): void {
+    const maybeHold = param as AudioParam & { cancelAndHoldAtTime?: (cancelTime: number) => AudioParam };
+    if (typeof maybeHold.cancelAndHoldAtTime === "function") {
+      maybeHold.cancelAndHoldAtTime(now);
+    } else {
+      param.cancelScheduledValues(now);
+      param.setValueAtTime(fallbackValue, now);
+    }
+  }
+
   public stopShakeSound(fadeSec = SHAKE_STOP_FADE_SEC): void {
     if (this.shakeStopTimer !== null) {
       window.clearTimeout(this.shakeStopTimer);
@@ -330,8 +340,7 @@ export class SoundEngine {
       const now = ctx.currentTime;
       const safeFade = Math.max(0.015, fadeSec);
       try {
-        gain.gain.cancelScheduledValues(now);
-        gain.gain.setValueAtTime(Math.max(0.0001, gain.gain.value), now);
+        this.holdAudioParam(gain.gain, now, Math.max(0.0001, gain.gain.value));
         gain.gain.linearRampToValueAtTime(0.0001, now + safeFade);
       } catch {
         // Ignore audio param errors
@@ -428,13 +437,11 @@ export class SoundEngine {
         this.shakeStopTimer = null;
       }
       const g = this.shakeLoopGain.gain;
-      g.cancelScheduledValues(now);
-      g.setValueAtTime(Math.max(0.05, g.value), now);
+      this.holdAudioParam(g, now, Math.max(0.05, g.value));
       g.linearRampToValueAtTime(targetGain, now + 0.06);
 
       if (this.shakeLoopSource) {
-        this.shakeLoopSource.playbackRate.cancelScheduledValues(now);
-        this.shakeLoopSource.playbackRate.setValueAtTime(this.shakeLoopSource.playbackRate.value, now);
+        this.holdAudioParam(this.shakeLoopSource.playbackRate, now, this.shakeLoopSource.playbackRate.value);
         this.shakeLoopSource.playbackRate.linearRampToValueAtTime(rate, now + 0.08);
       }
 

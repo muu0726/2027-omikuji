@@ -12,6 +12,9 @@ import {
 
 export class AdminController {
   private unlocked = false;
+  private refreshSeq = 0;
+  private failedPinCount = 0;
+  private lockoutUntil = 0;
 
   private authForm = document.getElementById("admin-auth-form") as HTMLFormElement;
   private passwordInput = document.getElementById("admin-password") as HTMLInputElement;
@@ -76,6 +79,7 @@ export class AdminController {
 
   private async closeToHome(): Promise<void> {
     this.unlocked = false;
+    this.refreshSeq += 1;
     this.passwordInput.value = "";
     this.errorEl.textContent = "";
     this.feedbackEl.textContent = "";
@@ -95,17 +99,33 @@ export class AdminController {
 
   private async handleLogin(e: Event): Promise<void> {
     e.preventDefault();
+    const now = Date.now();
+    if (now < this.lockoutUntil) {
+      const waitSec = Math.ceil((this.lockoutUntil - now) / 1000);
+      this.errorEl.textContent = `試行回数が多すぎます。${waitSec}秒後にもう一度お試しください`;
+      return;
+    }
+
     const entered = this.passwordInput.value.trim();
     this.errorEl.textContent = "認証中…";
     try {
       const ok = await signInAdminWithPin(entered);
       if (!ok) {
         this.unlocked = false;
-        this.errorEl.textContent = "パスワードが正しくありません";
+        this.failedPinCount += 1;
         this.passwordInput.value = "";
+        if (this.failedPinCount >= 5) {
+          this.lockoutUntil = Date.now() + 15000;
+          this.failedPinCount = 0;
+          this.errorEl.textContent = "パスワードを連続で誤りました。15秒後にもう一度お試しください";
+        } else {
+          this.errorEl.textContent = "パスワードが正しくありません";
+        }
         this.passwordInput.focus();
         return;
       }
+      this.failedPinCount = 0;
+      this.lockoutUntil = 0;
       this.unlocked = true;
       this.errorEl.textContent = "";
       this.authForm.hidden = true;
@@ -152,15 +172,21 @@ export class AdminController {
       delBtn.className = "admin-del-btn";
       delBtn.textContent = "削除";
       delBtn.addEventListener("click", async () => {
+        if (!window.confirm("この抱負投稿を削除しますか？")) return;
         delBtn.disabled = true;
+        this.btnBack.disabled = true;
         try {
           await adminDeleteResolution(item.id);
+          if (!this.unlocked) return;
           this.feedbackEl.textContent = "抱負を1件削除しました。";
           await this.refresh();
         } catch (err) {
+          if (!this.unlocked) return;
           console.error("Delete resolution failed:", err);
           this.feedbackEl.textContent = "削除に失敗しました。";
           delBtn.disabled = false;
+        } finally {
+          this.btnBack.disabled = false;
         }
       });
 
@@ -172,9 +198,11 @@ export class AdminController {
   }
 
   public async refresh(): Promise<void> {
+    const seq = ++this.refreshSeq;
     this.remainingEl.textContent = "読み込み中…";
     try {
       const snap = await fetchAdminSnapshot();
+      if (!this.unlocked || seq !== this.refreshSeq) return;
       if (!snap.poolInitialized) {
         this.remainingEl.textContent = "未初期化（0 / 50 本）";
         this.progressFill.style.width = "0%";
@@ -194,6 +222,7 @@ export class AdminController {
       this.deviceStatusEl.textContent = snap.deviceStatusText;
       this.renderResolutions(snap.resolutions);
     } catch (err) {
+      if (!this.unlocked || seq !== this.refreshSeq) return;
       console.error("Admin refresh failed:", err);
       this.remainingEl.textContent = "読込エラー";
       this.feedbackEl.textContent = "データ取得に失敗しました。";
@@ -201,49 +230,64 @@ export class AdminController {
   }
 
   private async handleResetDevice(): Promise<void> {
+    if (!window.confirm("この端末の引換履歴をリセットしますか？（残り本数は維持されます）")) return;
     this.btnResetDevice.disabled = true;
+    this.btnBack.disabled = true;
     this.feedbackEl.textContent = "リセット中…";
     try {
       await adminResetCurrentDevice();
       this.onStateChanged();
+      if (!this.unlocked) return;
       this.feedbackEl.textContent = "この端末の履歴をリセットしました（残り本数は維持）。";
       await this.refresh();
     } catch (err) {
+      if (!this.unlocked) return;
       console.error("Device reset failed:", err);
       this.feedbackEl.textContent = "端末履歴のリセットに失敗しました。";
     } finally {
       this.btnResetDevice.disabled = false;
+      this.btnBack.disabled = false;
     }
   }
 
   private async handleResetLot(): Promise<void> {
+    if (!window.confirm("50本ロットと全端末の引換履歴を初期化します。よろしいですか？")) return;
     this.btnResetLot.disabled = true;
+    this.btnBack.disabled = true;
     this.feedbackEl.textContent = "50本ロットを初期化中…";
     try {
       await adminResetAllLot();
       this.onStateChanged();
+      if (!this.unlocked) return;
       this.feedbackEl.textContent = "50本ロットと全端末履歴を初期化しました。";
       await this.refresh();
     } catch (err) {
+      if (!this.unlocked) return;
       console.error("Lot reset failed:", err);
       this.feedbackEl.textContent = "ロット初期化に失敗しました。";
     } finally {
       this.btnResetLot.disabled = false;
+      this.btnBack.disabled = false;
     }
   }
 
   private async handleResetResolutions(): Promise<void> {
+    if (!window.confirm("すべての抱負投稿を削除します。この操作は取り消せません。よろしいですか？")) return;
     this.btnResetRes.disabled = true;
+    this.btnBack.disabled = true;
     this.feedbackEl.textContent = "抱負を全削除中…";
     try {
       const count = await adminResetAllResolutions();
+      if (!this.unlocked) return;
       this.feedbackEl.textContent = `抱負 ${count} 件をすべて削除しました。`;
       await this.refresh();
     } catch (err) {
+      if (!this.unlocked) return;
       console.error("Resolutions reset failed:", err);
       this.feedbackEl.textContent = "抱負の全削除に失敗しました。";
     } finally {
       this.btnResetRes.disabled = false;
+      this.btnBack.disabled = false;
     }
   }
 }

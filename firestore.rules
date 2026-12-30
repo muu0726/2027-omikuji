@@ -30,7 +30,8 @@ rules_version = '2';
 //       - items: map (required, exact 8 keys, each string 1..80 chars)
 //       - theme: string (required, enum: gold/vermilion/amber/sage/indigo/sumi)
 //   - drawnAt: timestamp (required, == request.time)
-// Note: Immutable after create (update denied). Owners and admins may delete for reset.
+// Note: Immutable after create (update denied). Only admins may delete for reset.
+//       Must be created atomically in the same transaction/batch as drawing the matching stick.
 //
 // Collection: resolutions/{resId}
 // Document ID: Auto-generated ID
@@ -38,11 +39,11 @@ rules_version = '2';
 //   - year: string (required, must be '2027')
 //   - nickname: string (required, 0..20 chars)
 //   - text: string (required, 1..120 chars)
-//   - rank: string (required, enum)
-//   - no: int (required, 1..50)
+//   - rank: string (required, enum, matches user's devices/{uid}.result.rank)
+//   - no: int (required, 1..50, matches user's devices/{uid}.no)
 //   - deviceId: string (required, == request.auth.uid)
 //   - createdAt: timestamp (required, == request.time)
-// Note: Immutable after create (update denied). Only admins may delete.
+// Note: Immutable after create (update denied). Requires existing devices/{uid} on create. Only admins may delete.
 //
 // ===============================================================
 
@@ -135,13 +136,17 @@ service cloud.firestore {
     }
 
     // Used for regular signed-in user atomic draw transition (false -> true)
+    // Enforces one draw per user and atomic creation of devices/{uid} for the same stick
     function isValidStickDraw(newData, oldData, stickId) {
+      let devicePath = /databases/$(database)/documents/devices/$(request.auth.uid);
       return isValidStickContent(newData, stickId) &&
         oldData.drawn == false &&
         newData.drawn == true &&
         newData.drawnBy == request.auth.uid &&
         newData.drawnAt == request.time &&
-        newData.diff(oldData).affectedKeys().hasOnly(['drawn', 'drawnAt', 'drawnBy']);
+        newData.diff(oldData).affectedKeys().hasOnly(['drawn', 'drawnAt', 'drawnBy']) &&
+        !exists(devicePath) &&
+        getAfter(devicePath).data.no == oldData.no;
     }
 
     function isValidResultMap(result, expectedNo) {
@@ -162,6 +167,20 @@ service cloud.firestore {
         isValidStickNumber(data.no) &&
         isValidResultMap(data.result, data.no) &&
         data.drawnAt == request.time;
+    }
+
+    function isConsistentWithDrawnStick(data) {
+      let stickAfter = getAfter(/databases/$(database)/documents/pools/2027/sticks/$(string(data.no))).data;
+      return stickAfter.drawn == true &&
+        stickAfter.drawnBy == request.auth.uid &&
+        stickAfter.rank == data.result.rank;
+    }
+
+    function matchesUserDevice(data) {
+      let devicePath = /databases/$(database)/documents/devices/$(request.auth.uid);
+      return exists(devicePath) &&
+        get(devicePath).data.no == data.no &&
+        get(devicePath).data.result.rank == data.rank;
     }
 
     function isValidResolution(data) {
@@ -206,15 +225,19 @@ service cloud.firestore {
     // One-draw-per-device record (keyed by Firebase Auth UID)
     match /devices/{deviceId} {
       allow read: if isAdmin() || isOwner(deviceId);
-      allow create: if isOwner(deviceId) && isValidDevice(request.resource.data);
+      allow create: if isOwner(deviceId) &&
+        isValidDevice(request.resource.data) &&
+        isConsistentWithDrawnStick(request.resource.data);
       allow update: if false;
-      allow delete: if isAdmin() || isOwner(deviceId);
+      allow delete: if isAdmin();
     }
 
     // New Year resolutions board
     match /resolutions/{resId} {
       allow read: if isSignedIn();
-      allow create: if isSignedIn() && isValidResolution(request.resource.data);
+      allow create: if isSignedIn() &&
+        isValidResolution(request.resource.data) &&
+        matchesUserDevice(request.resource.data);
       allow update: if false;
       allow delete: if isAdmin();
     }

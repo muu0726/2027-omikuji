@@ -17,7 +17,9 @@ export class BoardController {
       if (!btn) return;
       this.filterRank = btn.dataset.filter || "すべて";
       this.filterRow.querySelectorAll(".board-chip").forEach((c) => {
-        c.classList.toggle("is-active", c === btn);
+        const active = c === btn;
+        c.classList.toggle("is-active", active);
+        c.setAttribute("aria-selected", String(active));
       });
       this.render();
     });

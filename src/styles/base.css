@@ -367,3 +367,17 @@
 .ema-no { font-weight: 700; color: #5b3b23; }
 .admin-res-body { min-width: 0; flex: 1; }
 .resolution-form { display: flex; flex-direction: column; gap: 8px; }
+
+:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

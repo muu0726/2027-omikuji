@@ -35,6 +35,7 @@ export class ParticleCanvas {
   private ambient: AmbientParticle[] = [];
   private burst: BurstParticle[] = [];
   private lastFrame = performance.now();
+  private reducedMotion = false;
 
   constructor(canvas: HTMLCanvasElement) {
     this.canvas = canvas;
@@ -43,6 +44,10 @@ export class ParticleCanvas {
       throw new Error("Canvas 2D context is unavailable");
     }
     this.ctx = context;
+    this.reducedMotion = Boolean(
+      typeof window.matchMedia === "function" &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    );
     this.init();
     window.addEventListener("resize", () => this.resize());
     window.requestAnimationFrame((now) => this.tick(now));
@@ -72,10 +77,10 @@ export class ParticleCanvas {
           : kind === "gold"
             ? 3 + Math.random() * 4.5
             : 1.5 + Math.random() * 2.5,
-      vx: kind === "orb" ? (Math.random() - 0.5) * 14 : -14 + Math.random() * 28,
-      vy: kind === "orb" ? -10 - Math.random() * 18 : 22 + Math.random() * 34,
+      vx: (kind === "orb" ? (Math.random() - 0.5) * 14 : -14 + Math.random() * 28) * (this.reducedMotion ? 0.3 : 1),
+      vy: (kind === "orb" ? -10 - Math.random() * 18 : 22 + Math.random() * 34) * (this.reducedMotion ? 0.3 : 1),
       rot: Math.random() * Math.PI * 2,
-      vrot: (Math.random() - 0.5) * 2.6,
+      vrot: (Math.random() - 0.5) * 2.6 * (this.reducedMotion ? 0.25 : 1),
       phase: Math.random() * Math.PI * 2,
       alpha: kind === "orb" ? 0.35 + Math.random() * 0.5 : 0.65 + Math.random() * 0.3
     };
@@ -83,11 +88,14 @@ export class ParticleCanvas {
 
   private init(): void {
     this.resize();
-    const count = Math.min(44, Math.max(24, Math.floor((this.viewW * this.viewH) / 11500)));
+    const count = this.reducedMotion
+      ? 6
+      : Math.min(44, Math.max(24, Math.floor((this.viewW * this.viewH) / 11500)));
     this.ambient = Array.from({ length: count }, () => this.createAmbient(true));
   }
 
   public spawnShakeSparks(): void {
+    if (this.reducedMotion) return;
     const cx = this.viewW * 0.5;
     const cy = this.viewH * 0.45;
     for (let i = 0; i < 12; i++) {
@@ -110,6 +118,7 @@ export class ParticleCanvas {
   }
 
   public spawnResultBurst(theme: FortuneTheme = "gold"): void {
+    if (this.reducedMotion) return;
     const cx = this.viewW * 0.5;
     const cy = this.viewH * 0.38;
     let colors = ["#fff2b2", "#e5b94c", "#ffd6df", "#ffffff", "#e24734", "#f8b4c4"];

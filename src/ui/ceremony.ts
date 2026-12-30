@@ -107,6 +107,7 @@ export class CeremonyController {
     this.fortune = null;
     this.screenCeremony.classList.remove("stage-2", "stage-3", "stage-4", "stage-5");
     this.stickCallout.classList.remove("is-visible");
+    this.scrollEl.setAttribute("aria-hidden", "true");
     this.shakeSkipHint.hidden = true;
     this.ceremonySkipHint.textContent = "画面タップで次へ ▸";
     this.flashOverlay.classList.remove("is-flashing");
@@ -200,6 +201,7 @@ export class CeremonyController {
       this.screenCeremony.classList.add("stage-2");
       this.caption.textContent = `五十番の棚より 第${targetNo}番 を探す`;
       this.ceremonySkipHint.textContent = "画面タップで次へ ▸";
+      this.scrollEl.setAttribute("aria-hidden", "true");
       this.deps.showScreen("ceremony");
       this.deps.sound.playCabinetAppearSound();
       this.scheduleNext(1600);
@@ -218,6 +220,7 @@ export class CeremonyController {
       this.scheduleNext(1400);
     } else if (nextStage === 5) {
       this.screenCeremony.classList.add("stage-5");
+      this.scrollEl.setAttribute("aria-hidden", "false");
       this.caption.textContent = "御神籤が開きました";
       this.ceremonySkipHint.textContent = "画面タップで結果カード・抱負奉納へ ▸";
       this.deps.sound.playScrollUnrollSound();

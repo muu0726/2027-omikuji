@@ -43,10 +43,11 @@ const FIREBASE_CONFIG = {
   appId: "1:603141861185:web:4abb36c14f09b410187bc0"
 };
 
-// Admin 画面用PIN（クライアント側検証のためセキュリティ上の限界あり）
-export const ADMIN_PIN = "1234";
-const ADMIN_AUTH_EMAIL = "admin@omikuji2027.local";
-const ADMIN_AUTH_SECRET = "Omikuji2027#1234";
+// Admin 画面用PIN（環境変数で上書き可能。未設定時は既定値を使用）
+const viteEnv = (import.meta as unknown as { env?: Record<string, string | undefined> }).env;
+export const ADMIN_PIN = viteEnv?.VITE_ADMIN_PIN || "1234";
+const ADMIN_AUTH_EMAIL = viteEnv?.VITE_ADMIN_EMAIL || "admin@omikuji2027.local";
+const ADMIN_AUTH_SECRET = viteEnv?.VITE_ADMIN_SECRET || "Omikuji2027#1234";
 
 const CACHE_KEY = "omikuji_2027_device_cache_v3";
 const BOARD_LIMIT = 40;
@@ -63,6 +64,11 @@ let visitorUid: string | null = null;
 let authPromise: Promise<string> | null = null;
 let memoryDeviceResult: StoredFortune | null = readLocalCache();
 let boardSessionCache: ResolutionItem[] | null = null;
+let deviceVerifiedThisSession = false;
+
+export function isDeviceVerifiedThisSession(): boolean {
+  return deviceVerifiedThisSession;
+}
 
 function tsToIso(value: unknown, fallback = ""): string {
   if (!value) return fallback;
@@ -210,27 +216,55 @@ function shuffle<T>(arr: T[]): T[] {
 }
 
 /**
- * 読み取り節約のため、localStorage キャッシュが存在する場合は Firestore を呼ばない。
- * 未キャッシュ時のみ devices/{uid} を1回だけ参照する。
+ * 読み取り節約のため、同一セッションで確認済みの場合は Firestore を呼ばない。
+ * 初回確認または強制検証時のみ devices/{uid} を1回参照し、Admin リセット後の古い localStorage を自動同期する。
  */
-export async function checkDeviceDrawnMinimal(): Promise<StoredFortune | null> {
-  if (memoryDeviceResult) {
+export async function checkDeviceDrawnMinimal(forceServerCheck = false): Promise<StoredFortune | null> {
+  if (!navigator.onLine) {
     return memoryDeviceResult;
   }
-  if (!navigator.onLine) {
-    return null;
+  if (!forceServerCheck && deviceVerifiedThisSession) {
+    return memoryDeviceResult;
   }
   const uid = await ensureVisitorAuth();
   const snap = await getDoc(doc(db, "devices", uid));
-  if (!snap.exists()) return null;
+  deviceVerifiedThisSession = true;
+  if (!snap.exists()) {
+    setCachedDeviceResult(null);
+    return null;
+  }
   const data = snap.data();
-  if (data.year !== YEAR_KEY || !data.result) return null;
+  if (data.year !== YEAR_KEY || !data.result) {
+    setCachedDeviceResult(null);
+    return null;
+  }
   const normalized = normalizeFortune(
     data.result as Record<string, unknown>,
     tsToIso(data.drawnAt, "")
   );
   setCachedDeviceResult(normalized);
   return normalized;
+}
+
+/**
+ * localStorage キャッシュ保持端末のみ起動時に1回だけ Firestore と突合する。
+ * 新規参拝者（未キャッシュ端末）は 0 リードを維持する。
+ */
+export async function revalidateCachedDeviceOnStartup(): Promise<boolean> {
+  if (!memoryDeviceResult || !navigator.onLine || deviceVerifiedThisSession) {
+    return false;
+  }
+  const prevNo = memoryDeviceResult.no;
+  const prevDrawnAt = memoryDeviceResult.drawnAt;
+  try {
+    const latest = await checkDeviceDrawnMinimal(true);
+    const nextNo = latest?.no ?? null;
+    const nextDrawnAt = latest?.drawnAt ?? "";
+    return nextNo !== prevNo || nextDrawnAt !== prevDrawnAt;
+  } catch (err) {
+    console.warn("Cached device revalidation skipped:", err);
+    return false;
+  }
 }
 
 /**
@@ -262,6 +296,7 @@ export async function drawFromFirestoreAtomic(): Promise<DrawOutcome> {
       );
       if (norm) {
         setCachedDeviceResult(norm);
+        deviceVerifiedThisSession = true;
         return { ok: true, result: norm, alreadyDrawn: true };
       }
     }
@@ -348,6 +383,7 @@ export async function drawFromFirestoreAtomic(): Promise<DrawOutcome> {
 
         if (!outcome.retry && outcome.result) {
           setCachedDeviceResult(outcome.result);
+          deviceVerifiedThisSession = true;
           return {
             ok: true,
             result: outcome.result,
@@ -517,6 +553,7 @@ export async function adminResetCurrentDevice(): Promise<void> {
   const uid = await ensureVisitorAuth();
   await deleteDoc(doc(adminDb, "devices", uid));
   setCachedDeviceResult(null);
+  deviceVerifiedThisSession = true;
 }
 
 export async function adminResetAllLot(): Promise<void> {
@@ -544,6 +581,7 @@ export async function adminResetAllLot(): Promise<void> {
     await delBatch.commit();
   }
   setCachedDeviceResult(null);
+  deviceVerifiedThisSession = true;
 }
 
 export async function adminDeleteResolution(resId: string): Promise<void> {

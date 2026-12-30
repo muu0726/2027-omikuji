@@ -7,7 +7,9 @@ import "./styles/result-board-admin.css";
 import { SHAKE_TARGET, type ScreenName, type StoredFortune } from "./types";
 import {
   getCachedDeviceResult,
+  isDeviceVerifiedThisSession,
   checkDeviceDrawnMinimal,
+  revalidateCachedDeviceOnStartup,
   drawFromFirestoreAtomic,
   submitResolution,
   formatDateTime
@@ -68,6 +70,11 @@ function showScreen(target: ScreenName): void {
   if (target === "result") {
     screenMap.result.scrollTop = 0;
   }
+  window.setTimeout(() => {
+    if (currentScreen !== target) return;
+    const focusTarget = next.querySelector<HTMLElement>("[data-focus-target], h1, h2, .wa-btn");
+    focusTarget?.focus({ preventScroll: true });
+  }, 60);
 }
 
 // DOM 参照
@@ -367,9 +374,9 @@ btnStart.addEventListener("click", async () => {
   sound.unlockSync();
   sound.playStartSound();
 
-  // localStorage ファースト判定（再訪時は Firestore 0リード・即表示）
+  // 同一セッションで確認済みかつキャッシュがある場合は Firestore 0リード・即表示
   const cached = getCachedDeviceResult();
-  if (cached) {
+  if (cached && isDeviceVerifiedThisSession()) {
     renderFortune(cached, true);
     showScreen("result");
     return;
@@ -382,7 +389,7 @@ btnStart.addEventListener("click", async () => {
 
   btnStart.disabled = true;
   try {
-    const existing = await checkDeviceDrawnMinimal();
+    const existing = await checkDeviceDrawnMinimal(Boolean(cached));
     if (existing) {
       renderFortune(existing, true);
       showScreen("result");
@@ -544,9 +551,13 @@ window.addEventListener("hashchange", () => {
   }
 });
 
-// 初期表示（localStorage ファーストのため起動時は Firestore 0リード）
+// 初期表示（新規端末は Firestore 0リード / キャッシュ保持端末のみ起動時に1回突合）
 updateOpeningNotice();
 if (admin.isAdminRoute()) {
   openingFooter.classList.add("is-ready");
   admin.open();
+} else {
+  void revalidateCachedDeviceOnStartup().then((changed) => {
+    if (changed) updateOpeningNotice();
+  });
 }
