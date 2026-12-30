@@ -32,6 +32,20 @@ export class CeremonyController {
   private cabinetGrid = document.getElementById("cabinet-grid")!;
   private scrollEl = document.getElementById("ceremony-scroll")!;
   private scrollNoEl = document.getElementById("scroll-inner-no")!;
+  private scrollRankEl = document.getElementById("scroll-inner-rank")!;
+  private scrollYakuyokeEl = document.getElementById("scroll-inner-yakuyoke")!;
+  private scrollSummaryEl = document.getElementById("scroll-inner-summary")!;
+  private scrollItems = {
+    ganbou: document.getElementById("scroll-item-ganbou")!,
+    machibito: document.getElementById("scroll-item-machibito")!,
+    usemono: document.getElementById("scroll-item-usemono")!,
+    ryokou: document.getElementById("scroll-item-ryokou")!,
+    shoubai: document.getElementById("scroll-item-shoubai")!,
+    gakumon: document.getElementById("scroll-item-gakumon")!,
+    renai: document.getElementById("scroll-item-renai")!,
+    yamai: document.getElementById("scroll-item-yamai")!
+  };
+  private ceremonySkipHint = document.getElementById("ceremony-skip-hint")!;
   private flashOverlay = document.getElementById("flash-overlay")!;
   private dots = Array.from(document.querySelectorAll<HTMLElement>("#ceremony-dots .ceremony-dot"));
 
@@ -94,6 +108,7 @@ export class CeremonyController {
     this.screenCeremony.classList.remove("stage-2", "stage-3", "stage-4", "stage-5");
     this.stickCallout.classList.remove("is-visible");
     this.shakeSkipHint.hidden = true;
+    this.ceremonySkipHint.textContent = "画面タップで次へ ▸";
     this.flashOverlay.classList.remove("is-flashing");
     this.drawerCells.forEach((cell) => cell.classList.remove("is-target", "is-open"));
   }
@@ -132,7 +147,20 @@ export class CeremonyController {
     this.stage = 1;
 
     this.stickCallout.textContent = `第${fortune.no}番`;
+    this.scrollEl.dataset.theme = fortune.theme || "gold";
     this.scrollNoEl.textContent = `第${fortune.no}番`;
+    this.scrollRankEl.textContent = fortune.rank;
+    this.scrollRankEl.classList.toggle("is-daikichi", fortune.rank === "大吉");
+    this.scrollYakuyokeEl.hidden = fortune.rank !== "凶" && fortune.rank !== "大凶";
+    this.scrollSummaryEl.textContent = fortune.summary;
+    this.scrollItems.ganbou.textContent = fortune.items.ganbou;
+    this.scrollItems.machibito.textContent = fortune.items.machibito;
+    this.scrollItems.usemono.textContent = fortune.items.usemono;
+    this.scrollItems.ryokou.textContent = fortune.items.ryokou;
+    this.scrollItems.shoubai.textContent = fortune.items.shoubai;
+    this.scrollItems.gakumon.textContent = fortune.items.gakumon;
+    this.scrollItems.renai.textContent = fortune.items.renai;
+    this.scrollItems.yamai.textContent = fortune.items.yamai;
     this.shakeInstruction.textContent = `第${fortune.no}番が出ました！`;
     this.shakeSubhint.textContent = "番号の引き出しを探しに行きます";
     this.shakeSkipHint.hidden = false;
@@ -172,6 +200,7 @@ export class CeremonyController {
       this.screenCeremony.classList.remove("stage-3", "stage-4", "stage-5");
       this.screenCeremony.classList.add("stage-2");
       this.caption.textContent = `五十番の棚より 第${targetNo}番 を探す`;
+      this.ceremonySkipHint.textContent = "画面タップで次へ ▸";
       this.deps.showScreen("ceremony");
       this.deps.sound.playCabinetAppearSound();
       this.scheduleNext(1600);
@@ -190,11 +219,12 @@ export class CeremonyController {
       this.scheduleNext(1400);
     } else if (nextStage === 5) {
       this.screenCeremony.classList.add("stage-5");
-      this.caption.textContent = "御神籤を謹んで開きます";
+      this.caption.textContent = "御神籤が開きました";
+      this.ceremonySkipHint.textContent = "画面タップで結果カード・抱負奉納へ ▸";
       this.deps.sound.playScrollUnrollSound();
       this.deps.particles.spawnResultBurst(this.fortune.theme);
       this.deps.vibrate([35, 35, 90]);
-      this.scheduleNext(1350);
+      this.scheduleNext(4800);
     } else if (nextStage > 5) {
       const doneFortune = this.fortune;
       this.flashOverlay.classList.add("is-flashing");

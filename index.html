@@ -255,14 +255,56 @@
           <div id="cabinet-grid" class="cabinet-grid"></div>
         </div>
 
-        <div id="ceremony-scroll" class="ceremony-scroll" aria-hidden="true">
+        <div id="ceremony-scroll" class="ceremony-scroll" data-theme="gold">
           <div class="scroll-roller"></div>
           <div class="scroll-paper">
             <div class="scroll-tie"></div>
             <div class="scroll-paper-inner">
-              <span class="scroll-inner-era">令和九年 丁未</span>
-              <span id="scroll-inner-no" class="scroll-inner-no">第1番</span>
-              <span class="scroll-inner-sub">謹んで拝見</span>
+              <div class="scroll-meta-row">
+                <span class="scroll-inner-era">令和九年 丁未</span>
+                <span id="scroll-inner-no" class="scroll-inner-no">第1番</span>
+              </div>
+              <div class="scroll-rank-wrap">
+                <div class="scroll-rank-line">
+                  <span id="scroll-inner-rank" class="scroll-inner-rank is-daikichi">大吉</span>
+                  <span id="scroll-inner-yakuyoke" class="scroll-yakuyoke-stamp" hidden>厄除</span>
+                </div>
+              </div>
+              <p id="scroll-inner-summary" class="scroll-inner-summary"></p>
+              <dl class="scroll-items-list">
+                <div class="scroll-item-row">
+                  <dt class="scroll-item-label">願望</dt>
+                  <dd id="scroll-item-ganbou" class="scroll-item-text"></dd>
+                </div>
+                <div class="scroll-item-row">
+                  <dt class="scroll-item-label">待人</dt>
+                  <dd id="scroll-item-machibito" class="scroll-item-text"></dd>
+                </div>
+                <div class="scroll-item-row">
+                  <dt class="scroll-item-label">失物</dt>
+                  <dd id="scroll-item-usemono" class="scroll-item-text"></dd>
+                </div>
+                <div class="scroll-item-row">
+                  <dt class="scroll-item-label">旅行</dt>
+                  <dd id="scroll-item-ryokou" class="scroll-item-text"></dd>
+                </div>
+                <div class="scroll-item-row">
+                  <dt class="scroll-item-label">商売</dt>
+                  <dd id="scroll-item-shoubai" class="scroll-item-text"></dd>
+                </div>
+                <div class="scroll-item-row">
+                  <dt class="scroll-item-label">学問</dt>
+                  <dd id="scroll-item-gakumon" class="scroll-item-text"></dd>
+                </div>
+                <div class="scroll-item-row">
+                  <dt class="scroll-item-label">恋愛</dt>
+                  <dd id="scroll-item-renai" class="scroll-item-text"></dd>
+                </div>
+                <div class="scroll-item-row">
+                  <dt class="scroll-item-label">病気</dt>
+                  <dd id="scroll-item-yamai" class="scroll-item-text"></dd>
+                </div>
+              </dl>
             </div>
           </div>
           <div class="scroll-roller"></div>
@@ -277,7 +319,7 @@
           <span class="ceremony-dot"></span>
           <span class="ceremony-dot"></span>
         </div>
-        <p class="tap-skip-hint">画面タップで次へ ▸</p>
+        <p id="ceremony-skip-hint" class="tap-skip-hint">画面タップで次へ ▸</p>
       </footer>
     </section>
 
