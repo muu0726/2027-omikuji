@@ -25,6 +25,10 @@ document.addEventListener("gesturestart", (e) => e.preventDefault(), { passive: 
 document.addEventListener("gesturechange", (e) => e.preventDefault(), { passive: false });
 document.addEventListener("gestureend", (e) => e.preventDefault(), { passive: false });
 
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) sound.stopShakeSound(0.02);
+});
+
 function vibrateDevice(pattern: number[]): void {
   try {
     if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") {
@@ -50,6 +54,10 @@ function showScreen(target: ScreenName): void {
   const prev = screenMap[currentScreen];
   const next = screenMap[target];
   if (!next || prev === next) return;
+
+  if (currentScreen === "shake" && target !== "shake") {
+    sound.stopShakeSound();
+  }
 
   prev.classList.remove("is-active");
   prev.classList.add("is-leaving");
@@ -240,6 +248,7 @@ function updateProgressUI(): void {
 }
 
 function resetShakeState(): void {
+  sound.stopShakeSound();
   ceremony.clear();
   hideShakeError();
   motion.resetFilter();
@@ -286,6 +295,13 @@ function triggerShake(source: "tap" | "motion", customIntensity?: number): void 
     cylinderWrap.classList.add(shakeAlt ? "is-shaking-a" : "is-shaking-b");
     cylinderShadow.classList.add("is-bounce");
   } else {
+    sound.playShakeSound(Math.max(intensity, 1.15));
+    cylinderWrap.classList.remove("is-shaking-a", "is-shaking-b");
+    cylinderShadow.classList.remove("is-bounce");
+    void cylinderWrap.offsetWidth;
+    shakeAlt = !shakeAlt;
+    cylinderWrap.classList.add(shakeAlt ? "is-shaking-a" : "is-shaking-b");
+    cylinderShadow.classList.add("is-bounce");
     void executeDraw();
   }
 }
@@ -299,6 +315,7 @@ async function executeDraw(): Promise<void> {
 
   const outcome = await drawFromFirestoreAtomic();
   if (!outcome.ok) {
+    sound.stopShakeSound();
     isDrawing = false;
     btnTapShake.disabled = false;
     shakeCount = SHAKE_TARGET - 1;
@@ -326,6 +343,7 @@ async function executeDraw(): Promise<void> {
 
   // 再訪（既に引換済み）は5段階演出を省略し、保存済み結果カードを即表示
   if (outcome.alreadyDrawn) {
+    sound.stopShakeSound();
     isDrawing = false;
     renderFortune(outcome.result, true);
     sound.playResultSound();
@@ -334,6 +352,7 @@ async function executeDraw(): Promise<void> {
   }
 
   // 初回は5段階シーケンス（棒→50枠棚→引き出し→巻物→展開→結果カード）を再生
+  sound.stopShakeSound();
   renderFortune(outcome.result, false);
   ceremony.start(outcome.result);
 }

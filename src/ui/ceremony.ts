@@ -99,6 +99,7 @@ export class CeremonyController {
   }
 
   public clear(): void {
+    this.deps.sound.stopShakeSound(0.02);
     if (this.timer !== null) {
       window.clearTimeout(this.timer);
       this.timer = null;
@@ -165,7 +166,7 @@ export class CeremonyController {
     this.shakeSubhint.textContent = "番号の引き出しを探しに行きます";
     this.shakeSkipHint.hidden = false;
 
-    this.deps.sound.playShakeSound(1.15);
+    this.deps.sound.stopShakeSound(0.03);
     this.deps.vibrate([40, 40, 90]);
     this.cylinderWrap.classList.remove("is-shaking-a", "is-shaking-b");
     void this.cylinderWrap.offsetWidth;

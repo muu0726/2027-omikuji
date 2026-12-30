@@ -45,11 +45,14 @@ def bandpass_noise_burst(
     amp: float,
     attack_s: float = 0.002,
     rng: Optional[random.Random] = None,
+    decay_rate: float = 5.4,
+    wrap: bool = False,
 ) -> None:
     r = rng or random
+    buf_len = len(buf)
     start_i = int(start_s * SR)
     n = int(dur_s * SR)
-    if start_i >= len(buf) or n <= 0:
+    if buf_len <= 0 or n <= 0 or (not wrap and start_i >= buf_len):
         return
     # Robert Bristow-Johnson biquad bandpass coefficients
     w0 = 2.0 * math.pi * freq / SR
@@ -68,8 +71,8 @@ def bandpass_noise_burst(
     att_n = max(1, int(attack_s * SR))
     prev_w = 0.0
     for i in range(n):
-        idx = start_i + i
-        if idx >= len(buf):
+        idx = (start_i + i) % buf_len if wrap else (start_i + i)
+        if not wrap and idx >= buf_len:
             break
         w = r.uniform(-1.0, 1.0)
         x0 = 0.78 * w + 0.22 * prev_w
@@ -82,8 +85,23 @@ def bandpass_noise_burst(
             env = i / att_n
         else:
             t = (i - att_n) / max(1, n - att_n)
-            env = math.exp(-5.4 * t)
+            env = math.exp(-decay_rate * t)
         buf[idx] += y0 * env * amp
+
+
+def apply_one_pole_highpass(buf: List[float], cutoff_hz: float) -> List[float]:
+    rc = 1.0 / (2.0 * math.pi * cutoff_hz)
+    dt = 1.0 / SR
+    alpha = rc / (rc + dt)
+    out = [0.0] * len(buf)
+    prev_x = 0.0
+    prev_y = 0.0
+    for i, x in enumerate(buf):
+        y = alpha * (prev_y + x - prev_x)
+        out[i] = y
+        prev_x = x
+        prev_y = y
+    return out
 
 
 def add_bell_partial(
@@ -103,27 +121,106 @@ def add_bell_partial(
 
 
 def make_shake() -> List[float]:
-    rng = random.Random(202701)
-    buf = [0.0] * int(0.42 * SR)
-    # Primary lift rustle (bamboo friction)
-    bandpass_noise_burst(buf, 0.002, 0.09, 2050, 2.3, 0.55, 0.012, rng)
-    bandpass_noise_burst(buf, 0.012, 0.075, 3850, 3.1, 0.36, 0.01, rng)
-    # Primary dry wooden cylinder + bamboo stick knocks
-    for i in range(6):
-        t = 0.004 + i * rng.uniform(0.013, 0.022)
-        if i in (0, 2):
-            bandpass_noise_burst(buf, t, 0.068, rng.uniform(440, 590), 7.2, rng.uniform(1.1, 1.45), 0.0018, rng)
-        bandpass_noise_burst(buf, t, 0.036, rng.uniform(1180, 1680), 10.5, rng.uniform(0.85, 1.25), 0.0015, rng)
-        if i % 2 == 0:
-            bandpass_noise_burst(buf, t + 0.002, 0.018, rng.uniform(2300, 2950), 6.2, rng.uniform(0.35, 0.55), 0.0012, rng)
-    # Tail drop rattle
-    tail = 0.145
-    bandpass_noise_burst(buf, tail, 0.08, 2280, 2.6, 0.34, 0.01, rng)
-    for i in range(4):
-        t = tail + i * rng.uniform(0.018, 0.028)
-        bandpass_noise_burst(buf, t, 0.052, rng.uniform(480, 620), 6.8, rng.uniform(0.55, 0.8), 0.0018, rng)
-        bandpass_noise_burst(buf, t + 0.002, 0.028, rng.uniform(1280, 1780), 11.0, rng.uniform(0.45, 0.7), 0.0015, rng)
-    return buf
+    """
+    2.40s seamlessly loopable recording of dozens of slender bamboo sticks
+    colliding and rubbing inside a hollow hexagonal wooden cylinder.
+    8 rhythmic half-strokes (4 full up-down shake cycles, ~0.30s per stroke).
+    """
+    rng = random.Random(202705)
+    dur_s = 2.40
+    buf = [0.0] * int(dur_s * SR)
+    strokes = 8
+    stroke_period = dur_s / strokes
+
+    def add_bamboo_click(t_s: float, strength: float) -> None:
+        # Primary slender bamboo flexural mode
+        f_main = rng.uniform(1900.0, 3900.0)
+        bandpass_noise_burst(
+            buf,
+            t_s,
+            rng.uniform(0.010, 0.022),
+            f_main,
+            rng.uniform(11.0, 18.0),
+            strength * rng.uniform(0.65, 1.15),
+            attack_s=0.0008,
+            rng=rng,
+            decay_rate=7.5,
+            wrap=True,
+        )
+        # Bright dry bamboo-skin transient
+        f_skin = rng.uniform(3800.0, 6200.0)
+        bandpass_noise_burst(
+            buf,
+            t_s + rng.uniform(0.0, 0.0012),
+            rng.uniform(0.006, 0.014),
+            f_skin,
+            rng.uniform(7.0, 12.0),
+            strength * rng.uniform(0.32, 0.62),
+            attack_s=0.0008,
+            rng=rng,
+            decay_rate=7.8,
+            wrap=True,
+        )
+
+    for s_idx in range(strokes):
+        center = s_idx * stroke_period + stroke_period * 0.34 + rng.uniform(-0.018, 0.018)
+        stroke_gain = 1.0 if s_idx % 2 == 0 else rng.uniform(0.84, 0.96)
+
+        # Layer 2: Dry bamboo-on-bamboo sliding friction swelling on every stroke
+        for g_idx in range(4):
+            g_t = center - 0.045 + g_idx * rng.uniform(0.032, 0.046)
+            g_env = 0.72 if g_idx in (0, 3) else 1.0
+            bandpass_noise_burst(
+                buf,
+                g_t,
+                rng.uniform(0.065, 0.13),
+                rng.uniform(2600.0, 5800.0),
+                rng.uniform(1.8, 3.2),
+                rng.uniform(0.18, 0.30) * stroke_gain * g_env,
+                attack_s=0.016,
+                rng=rng,
+                decay_rate=4.6,
+                wrap=True,
+            )
+
+        # Layer 1a: Dense slender bamboo-on-bamboo micro-clicks clustered on each stroke
+        cluster_hits = rng.randint(17, 22)
+        for _ in range(cluster_hits):
+            offset = rng.gauss(0.0, 0.048)
+            offset = clamp(offset, -0.105, 0.125)
+            prox = math.exp(-((offset / 0.075) ** 2))
+            add_bamboo_click(center + offset, stroke_gain * (0.45 + 0.68 * prox))
+
+        # Layer 1b: Continuous inter-stick trickle between strokes
+        trickle_hits = rng.randint(5, 7)
+        for tr_idx in range(trickle_hits):
+            tr_t = (
+                s_idx * stroke_period
+                + stroke_period * 0.62
+                + (tr_idx / trickle_hits) * (stroke_period * 0.50)
+                + rng.uniform(-0.015, 0.015)
+            )
+            add_bamboo_click(tr_t, stroke_gain * rng.uniform(0.26, 0.52))
+
+        # Layer 3: Subtle hollow hexagonal wooden wall resonance (2-4 per stroke)
+        wall_hits = rng.randint(2, 4)
+        for w_idx in range(wall_hits):
+            w_t = center + w_idx * rng.uniform(0.024, 0.048) + rng.uniform(-0.015, 0.015)
+            bandpass_noise_burst(
+                buf,
+                w_t,
+                rng.uniform(0.028, 0.048),
+                rng.uniform(680.0, 1150.0),
+                rng.uniform(5.5, 8.5),
+                rng.uniform(0.28, 0.50) * stroke_gain,
+                attack_s=0.0018,
+                rng=rng,
+                decay_rate=6.2,
+                wrap=True,
+            )
+
+    # Gentle high-pass cleanup (~220 Hz) to remove sub-bass mud
+    return apply_one_pole_highpass(buf, 220.0)
 
 
 def make_drawer() -> List[float]:
