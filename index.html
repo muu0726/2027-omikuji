@@ -769,8 +769,8 @@
 
     .result-card-wrap {
       position: relative;
-      width: min(352px, 90vw);
-      max-height: calc(100dvh - 122px - var(--safe-top) - var(--safe-bottom));
+      width: min(358px, 91vw);
+      max-height: calc(100dvh - 116px - var(--safe-top) - var(--safe-bottom));
       display: flex;
       justify-content: center;
     }
@@ -785,34 +785,129 @@
       transition: opacity 0.8s ease;
     }
 
+    .result-card-glow[data-theme="special"] {
+      background: radial-gradient(circle, rgba(255, 248, 200, 0.65) 0%, rgba(229, 185, 76, 0.28) 54%, transparent 78%);
+    }
+    .result-card-glow[data-theme="vermilion"] {
+      background: radial-gradient(circle, rgba(242, 128, 108, 0.34) 0%, rgba(200, 44, 36, 0.14) 52%, transparent 76%);
+    }
+    .result-card-glow[data-theme="amber"] {
+      background: radial-gradient(circle, rgba(244, 206, 134, 0.34) 0%, rgba(182, 120, 44, 0.14) 52%, transparent 76%);
+    }
+    .result-card-glow[data-theme="sage"] {
+      background: radial-gradient(circle, rgba(190, 218, 182, 0.3) 0%, rgba(84, 126, 86, 0.14) 52%, transparent 76%);
+    }
+    .result-card-glow[data-theme="indigo"] {
+      background: radial-gradient(circle, rgba(158, 184, 224, 0.32) 0%, rgba(44, 68, 114, 0.18) 52%, transparent 76%);
+    }
+    .result-card-glow[data-theme="sumi"] {
+      background: radial-gradient(circle, rgba(200, 208, 224, 0.34) 0%, rgba(36, 42, 58, 0.24) 56%, transparent 78%);
+    }
+
     #screen-result.is-active .result-card-glow {
       opacity: 1;
       animation: haloPulse 3.4s ease-in-out infinite;
     }
 
     .result-card {
+      --card-accent: var(--vermilion);
+      --card-accent-soft: rgba(200, 44, 36, 0.1);
+      --card-border: var(--gold-dark);
+      --card-line: rgba(176, 125, 31, 0.42);
+      --card-ink: var(--ink);
+      --card-ink-soft: var(--ink-soft);
       position: relative;
       width: 100%;
-      padding: clamp(13px, 2.2dvh, 20px) clamp(15px, 4.4vw, 22px) clamp(13px, 2dvh, 18px);
+      max-height: calc(100dvh - 116px - var(--safe-top) - var(--safe-bottom));
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: clamp(12px, 2dvh, 18px) clamp(14px, 4.2vw, 20px) clamp(12px, 1.9dvh, 16px);
       border-radius: 10px;
-      color: var(--ink);
+      color: var(--card-ink);
       background:
         radial-gradient(circle at 20% 15%, rgba(255, 255, 255, 0.7) 0%, transparent 45%),
         radial-gradient(circle at 82% 88%, rgba(216, 195, 155, 0.45) 0%, transparent 50%),
         linear-gradient(175deg, #fdf8ec 0%, var(--washi) 52%, var(--washi-warm) 100%);
-      border: 2px solid var(--gold-dark);
+      border: 2px solid var(--card-border);
       box-shadow:
         0 18px 42px rgba(0, 0, 0, 0.56),
         0 0 0 4px rgba(74, 8, 18, 0.65),
         0 0 0 5.5px rgba(229, 185, 76, 0.72),
-        inset 0 0 0 5px rgba(176, 125, 31, 0.18);
+        inset 0 0 0 5px rgba(176, 125, 31, 0.16);
       transform-origin: center top;
       transform: scaleY(0.18) scaleX(0.92);
       opacity: 0;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: clamp(7px, 1.25dvh, 12px);
+      gap: clamp(6px, 1.05dvh, 10px);
+    }
+
+    /* テーマ別カラー連動 */
+    .result-card[data-theme="special"] {
+      --card-accent: #9c1a14;
+      --card-accent-soft: rgba(229, 185, 76, 0.24);
+      --card-border: #c8962e;
+      --card-line: rgba(196, 146, 38, 0.55);
+      background:
+        radial-gradient(circle at 50% 0%, rgba(255, 248, 200, 0.92) 0%, transparent 52%),
+        linear-gradient(165deg, #fffdf4 0%, #f8edd0 48%, #ebd59e 100%);
+      box-shadow:
+        0 18px 44px rgba(0, 0, 0, 0.58),
+        0 0 0 4px rgba(74, 8, 18, 0.68),
+        0 0 0 6px rgba(255, 242, 178, 0.85),
+        inset 0 0 0 5px rgba(200, 150, 46, 0.28);
+    }
+    .result-card[data-theme="gold"] {
+      --card-accent: #b01818;
+      --card-accent-soft: rgba(229, 185, 76, 0.2);
+      --card-border: #b88424;
+    }
+    .result-card[data-theme="vermilion"] {
+      --card-accent: #b82920;
+      --card-accent-soft: rgba(184, 41, 32, 0.1);
+      --card-border: #b67638;
+      --card-line: rgba(184, 41, 32, 0.3);
+    }
+    .result-card[data-theme="amber"] {
+      --card-accent: #8f4714;
+      --card-accent-soft: rgba(168, 102, 34, 0.12);
+      --card-border: #a4702f;
+      --card-line: rgba(143, 71, 20, 0.28);
+    }
+    .result-card[data-theme="sage"] {
+      --card-accent: #3d6342;
+      --card-accent-soft: rgba(61, 99, 66, 0.12);
+      --card-border: #6b8062;
+      --card-line: rgba(61, 99, 66, 0.28);
+      background:
+        radial-gradient(circle at 20% 15%, rgba(255, 255, 255, 0.72) 0%, transparent 45%),
+        linear-gradient(175deg, #fafaf2 0%, #f1f2e6 54%, #e2e4d3 100%);
+    }
+    .result-card[data-theme="indigo"] {
+      --card-accent: #2f4b78;
+      --card-accent-soft: rgba(47, 75, 120, 0.11);
+      --card-border: #62728b;
+      --card-line: rgba(47, 75, 120, 0.28);
+      background:
+        radial-gradient(circle at 20% 15%, rgba(255, 255, 255, 0.72) 0%, transparent 45%),
+        linear-gradient(175deg, #f8f9fc 0%, #edf0f4 54%, #dee3ea 100%);
+    }
+    .result-card[data-theme="sumi"] {
+      --card-accent: #2a3444;
+      --card-accent-soft: rgba(42, 52, 68, 0.12);
+      --card-border: #4d5563;
+      --card-line: rgba(42, 52, 68, 0.34);
+      --card-ink: #1e232a;
+      --card-ink-soft: #4e5662;
+      background:
+        radial-gradient(circle at 80% 12%, rgba(255, 255, 255, 0.65) 0%, transparent 46%),
+        linear-gradient(175deg, #f4f3ef 0%, #e8e7e1 55%, #d9d8d0 100%);
+      box-shadow:
+        0 18px 42px rgba(0, 0, 0, 0.6),
+        0 0 0 4px rgba(32, 38, 48, 0.72),
+        0 0 0 5.5px rgba(170, 178, 190, 0.75),
+        inset 0 0 0 5px rgba(42, 52, 68, 0.16);
     }
 
     #screen-result.is-active .result-card {
@@ -822,7 +917,7 @@
     .card-inner-border {
       position: absolute;
       inset: 6px;
-      border: 1px solid rgba(176, 125, 31, 0.45);
+      border: 1px solid var(--card-line);
       border-radius: 6px;
       pointer-events: none;
     }
@@ -831,13 +926,13 @@
     .revisit-notice {
       width: 100%;
       text-align: center;
-      font-size: clamp(0.68rem, 2.8vw, 0.74rem);
+      font-size: clamp(0.66rem, 2.7vw, 0.72rem);
       font-weight: 700;
       color: var(--crimson-mid);
       background: rgba(200, 44, 36, 0.09);
       border: 1px solid rgba(200, 44, 36, 0.28);
       border-radius: 999px;
-      padding: 4px 10px;
+      padding: 3px 10px;
       letter-spacing: 0.03em;
     }
     .revisit-notice[hidden] {
@@ -853,101 +948,213 @@
     }
 
     .mizuhiki {
-      width: clamp(88px, 24vw, 108px);
-      height: clamp(22px, 3.2dvh, 28px);
+      width: clamp(84px, 23vw, 102px);
+      height: clamp(20px, 2.9dvh, 26px);
+    }
+    .mizuhiki-main { stroke: var(--card-accent); }
+    .mizuhiki-sub { stroke: #e5b94c; }
+    .mizuhiki-fill { fill: var(--card-accent-soft); }
+    .mizuhiki-knot { fill: #e5b94c; stroke: #b07d1f; }
+    .result-card[data-theme="sumi"] .mizuhiki-sub { stroke: #7b879a; }
+    .result-card[data-theme="sumi"] .mizuhiki-knot { fill: #b82e26; stroke: #7d1812; }
+
+    .fortune-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      width: 100%;
+    }
+
+    .fortune-era {
+      font-size: clamp(0.64rem, 2.6vw, 0.7rem);
+      letter-spacing: 0.16em;
+      color: var(--card-ink-soft);
+      font-weight: 600;
     }
 
     .fortune-number {
-      font-size: clamp(0.76rem, 3.1vw, 0.86rem);
-      letter-spacing: 0.22em;
-      color: var(--ink-soft);
-      font-weight: 600;
+      font-size: clamp(0.72rem, 2.9vw, 0.8rem);
+      letter-spacing: 0.16em;
+      color: var(--card-ink);
+      font-weight: 700;
+    }
+
+    .fortune-special-badge {
+      font-size: clamp(0.62rem, 2.5vw, 0.68rem);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      color: #fff8de;
+      background: linear-gradient(90deg, #a86e14 0%, #c8942a 55%, #9a600e 100%);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.22);
+    }
+    .result-card[data-theme="sumi"] .fortune-special-badge {
+      background: linear-gradient(90deg, #273142 0%, #9b2620 100%);
+      color: #f4f1ea;
+    }
+    .fortune-special-badge[hidden] {
+      display: none;
     }
 
     .fortune-rank-wrap {
       position: relative;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
+      gap: 2px;
       width: 100%;
-      padding: clamp(5px, 0.9dvh, 9px) 0;
-      border-top: 1px solid rgba(176, 125, 31, 0.42);
-      border-bottom: 1px solid rgba(176, 125, 31, 0.42);
+      padding: clamp(5px, 0.85dvh, 8px) 0;
+      border-top: 1px solid var(--card-line);
+      border-bottom: 1px solid var(--card-line);
+    }
+
+    .fortune-rank-line {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
     }
 
     .fortune-rank {
-      font-size: clamp(2.25rem, 11vw, 3.1rem);
+      font-size: clamp(2.15rem, 10.2vw, 2.9rem);
       font-weight: 900;
-      line-height: 1.05;
-      letter-spacing: 0.2em;
-      padding-left: 0.2em;
-      color: var(--vermilion);
-      text-shadow: 0 2px 0 rgba(255, 255, 255, 0.8), 0 4px 14px rgba(200, 44, 36, 0.25);
+      line-height: 1.04;
+      letter-spacing: 0.18em;
+      padding-left: 0.18em;
+      color: var(--card-accent);
+      text-shadow: 0 2px 0 rgba(255, 255, 255, 0.72), 0 4px 12px rgba(0, 0, 0, 0.1);
     }
 
     .fortune-rank.is-daikichi {
-      background: linear-gradient(180deg, #e03c28 0%, #b01818 55%, #8a5608 100%);
+      background: linear-gradient(180deg, #d83624 0%, #a51616 54%, #8a5608 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
-      filter: drop-shadow(0 2px 10px rgba(229, 185, 76, 0.55));
+      filter: drop-shadow(0 2px 8px rgba(229, 185, 76, 0.55));
     }
-    .fortune-rank.is-chukichi { color: #b5201a; }
-    .fortune-rank.is-kichi { color: #8f3b18; }
-    .fortune-rank.is-shokichi { color: #6f3520; }
-    .fortune-rank.is-suekichi { color: #5b3b2d; }
+
+    .yakuyoke-stamp {
+      writing-mode: vertical-rl;
+      font-size: 0.6rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      line-height: 1;
+      color: #b4261e;
+      border: 1.5px solid #b4261e;
+      border-radius: 3px;
+      padding: 3px 2px;
+      transform: rotate(6deg);
+      background: rgba(180, 38, 30, 0.06);
+    }
+    .yakuyoke-stamp[hidden] {
+      display: none;
+    }
+
+    .fortune-title {
+      font-size: clamp(0.76rem, 3.2vw, 0.86rem);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--card-ink-soft);
+      text-align: center;
+    }
 
     .fortune-summary {
-      font-size: clamp(0.82rem, 3.4vw, 0.93rem);
-      line-height: 1.58;
+      font-size: clamp(0.79rem, 3.3vw, 0.9rem);
+      line-height: 1.55;
       text-align: center;
-      color: var(--ink);
-      padding: 0 4px;
+      color: var(--card-ink);
+      padding: 0 2px;
       letter-spacing: 0.02em;
     }
 
-    .fortune-grid {
+    .fortune-details {
       width: 100%;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: clamp(6px, 1.1dvh, 8px);
+      display: flex;
+      flex-direction: column;
+      gap: clamp(5px, 0.85dvh, 7px);
     }
 
-    .fortune-item {
-      background: rgba(255, 251, 240, 0.72);
-      border: 1px solid rgba(176, 125, 31, 0.36);
+    .fortune-detail-row {
+      background: rgba(255, 253, 247, 0.72);
+      border: 1px solid var(--card-line);
+      border-left: 3px solid var(--card-accent);
       border-radius: 6px;
-      padding: clamp(6px, 1.1dvh, 9px) clamp(8px, 2.2vw, 10px);
+      padding: clamp(5px, 0.95dvh, 8px) clamp(8px, 2.5vw, 11px);
       display: flex;
       flex-direction: column;
       gap: 2px;
     }
 
-    .fortune-item-label {
-      display: inline-flex;
+    .result-card[data-theme="sumi"] .fortune-detail-row {
+      background: rgba(255, 255, 255, 0.6);
+    }
+
+    .fortune-detail-label {
+      font-size: clamp(0.64rem, 2.6vw, 0.7rem);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--card-accent);
+    }
+
+    .fortune-detail-text {
+      font-size: clamp(0.72rem, 2.95vw, 0.81rem);
+      line-height: 1.4;
+      color: var(--card-ink);
+    }
+
+    /* 裏書（隠しテキスト）トグル */
+    .uragaki-wrap {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
       align-items: center;
       gap: 5px;
-      font-size: clamp(0.67rem, 2.7vw, 0.73rem);
+      margin-top: 1px;
+    }
+
+    .uragaki-toggle {
+      appearance: none;
+      border: 1px dashed var(--card-line);
+      background: var(--card-accent-soft);
+      color: var(--card-accent);
+      font-family: var(--font-serif);
+      font-size: clamp(0.68rem, 2.8vw, 0.74rem);
       font-weight: 700;
-      letter-spacing: 0.14em;
-      color: var(--vermilion);
+      letter-spacing: 0.1em;
+      padding: 4px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+    .uragaki-toggle:active {
+      transform: scale(0.96);
     }
 
-    .fortune-item-label::before {
-      content: "◆";
-      font-size: 0.58em;
-      color: var(--gold-dark);
+    .uragaki-box {
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--card-line);
+      background: rgba(255, 252, 244, 0.86);
+      font-size: clamp(0.71rem, 2.9vw, 0.78rem);
+      line-height: 1.48;
+      color: var(--card-ink);
+      text-align: center;
+      letter-spacing: 0.02em;
+      animation: fadeSlideUp 0.28s ease forwards;
     }
-
-    .fortune-item-text {
-      font-size: clamp(0.73rem, 3vw, 0.82rem);
-      line-height: 1.4;
-      color: var(--ink);
+    .uragaki-box[hidden] {
+      display: none;
     }
 
     .result-drawn-at {
-      font-size: 0.68rem;
-      color: var(--ink-soft);
+      font-size: 0.66rem;
+      color: var(--card-ink-soft);
       letter-spacing: 0.04em;
       opacity: 0.85;
     }
@@ -1114,19 +1321,21 @@
     }
 
     .admin-rank-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
       margin-top: 2px;
     }
 
     .admin-chip {
+      text-align: center;
       font-size: 0.68rem;
-      padding: 2px 7px;
+      padding: 3px 6px;
       border-radius: 999px;
       background: rgba(229, 185, 76, 0.2);
       border: 1px solid rgba(176, 125, 31, 0.35);
       color: var(--ink-soft);
+      white-space: nowrap;
     }
 
     .admin-actions {
@@ -1510,46 +1719,55 @@
     <!-- 画面3: 結果発表画面 -->
     <section id="screen-result" class="screen" aria-label="おみくじ結果">
       <div class="result-card-wrap">
-        <div class="result-card-glow" aria-hidden="true"></div>
-        <article class="result-card">
+        <div id="result-card-glow" class="result-card-glow" data-theme="gold" aria-hidden="true"></div>
+        <article id="result-card" class="result-card" data-theme="gold">
           <div class="card-inner-border" aria-hidden="true"></div>
 
           <p id="revisit-notice" class="revisit-notice" hidden>※この端末で引いた結果を表示しています</p>
 
           <div class="card-top">
             <svg class="mizuhiki" viewBox="0 0 120 32" fill="none" aria-hidden="true">
-              <path d="M4 16C24 16 40 16 60 16C80 16 96 16 116 16" stroke="#c82c24" stroke-width="2"/>
-              <path d="M6 19C26 19 42 19 60 19C78 19 94 19 114 19" stroke="#e5b94c" stroke-width="1.6"/>
-              <path d="M60 17C50 4 36 4 38 15C40 24 52 20 60 17Z" stroke="#c82c24" stroke-width="2.2" fill="rgba(200,44,36,0.12)"/>
-              <path d="M60 17C70 4 84 4 82 15C80 24 68 20 60 17Z" stroke="#c82c24" stroke-width="2.2" fill="rgba(200,44,36,0.12)"/>
-              <circle cx="60" cy="17" r="4.5" fill="#e5b94c" stroke="#b07d1f" stroke-width="1.4"/>
+              <path class="mizuhiki-main" d="M4 16C24 16 40 16 60 16C80 16 96 16 116 16" stroke-width="2"/>
+              <path class="mizuhiki-sub" d="M6 19C26 19 42 19 60 19C78 19 94 19 114 19" stroke-width="1.6"/>
+              <path class="mizuhiki-main mizuhiki-fill" d="M60 17C50 4 36 4 38 15C40 24 52 20 60 17Z" stroke-width="2.2"/>
+              <path class="mizuhiki-main mizuhiki-fill" d="M60 17C70 4 84 4 82 15C80 24 68 20 60 17Z" stroke-width="2.2"/>
+              <circle class="mizuhiki-knot" cx="60" cy="17" r="4.5" stroke-width="1.4"/>
             </svg>
-            <p id="result-number" class="fortune-number">第1番</p>
+            <div class="fortune-meta-row">
+              <span class="fortune-era">令和九年 丁未</span>
+              <span id="result-number" class="fortune-number">第1番</span>
+              <span id="result-special" class="fortune-special-badge" hidden></span>
+            </div>
           </div>
 
           <div class="fortune-rank-wrap">
-            <h2 id="result-rank" class="fortune-rank is-daikichi">大吉</h2>
+            <div class="fortune-rank-line">
+              <h2 id="result-rank" class="fortune-rank is-daikichi">大吉</h2>
+              <span id="yakuyoke-stamp" class="yakuyoke-stamp" hidden>厄除</span>
+            </div>
+            <p id="result-title" class="fortune-title"></p>
           </div>
 
-          <p id="result-summary" class="fortune-summary">春風が吉報を運ぶ年。</p>
+          <p id="result-summary" class="fortune-summary"></p>
 
-          <div class="fortune-grid">
-            <div class="fortune-item">
-              <span class="fortune-item-label">願望</span>
-              <p id="result-wish" class="fortune-item-text"></p>
+          <div class="fortune-details">
+            <div class="fortune-detail-row">
+              <span class="fortune-detail-label">◆ 開運アクション</span>
+              <p id="result-action" class="fortune-detail-text"></p>
             </div>
-            <div class="fortune-item">
-              <span class="fortune-item-label">恋愛</span>
-              <p id="result-love" class="fortune-item-text"></p>
+            <div class="fortune-detail-row">
+              <span class="fortune-detail-label">◆ 避けるべき罠</span>
+              <p id="result-avoid" class="fortune-detail-text"></p>
             </div>
-            <div class="fortune-item">
-              <span class="fortune-item-label">仕事</span>
-              <p id="result-work" class="fortune-item-text"></p>
+            <div class="fortune-detail-row">
+              <span class="fortune-detail-label">◆ 開運の鍵</span>
+              <p id="result-lucky" class="fortune-detail-text"></p>
             </div>
-            <div class="fortune-item">
-              <span class="fortune-item-label">開運アイテム</span>
-              <p id="result-item" class="fortune-item-text"></p>
-            </div>
+          </div>
+
+          <div class="uragaki-wrap">
+            <button id="btn-uragaki-toggle" class="uragaki-toggle" type="button" aria-expanded="false">裏書をそっと覗く</button>
+            <p id="result-note" class="uragaki-box" hidden></p>
           </div>
 
           <p id="result-drawn-at" class="result-drawn-at" hidden></p>
@@ -1629,152 +1847,310 @@
         deviceResult: "omikuji_2027_device_result_v1"
       };
 
-      // 内訳：大吉10 / 中吉12 / 吉12 / 小吉10 / 末吉6 = 計50本
-      const RANK_TEMPLATES = {
-        "大吉": {
-          rankClass: "is-daikichi",
-          summaries: [
-            "光あふれる最高の幕開けです。心のままに描いた夢が、確かな追い風を受けて大きく花開くでしょう。",
-            "朝日が雲を割って差し込むような運気。迷っていたことに答えが見つかり、晴れやかな一年になります。",
-            "万事が良い方向へ転ずる大吉運。感謝を胸に一歩踏み出せば、望む以上の実りが訪れます。"
-          ],
-          wishes: [
-            "願えば道が開く時。謙虚さと感謝を忘れねば成就す。",
-            "思いがけぬ好機と助力あり。迷わず掴み取るべし。",
-            "大きな志ほど叶いやすい年。誠実な行動が鍵。"
-          ],
-          loves: [
-            "良縁がすぐそばに。素直なひとことが距離を縮める。",
-            "心が通じ合う豊かな時間。大切な人との約束が吉。",
-            "笑顔が幸運を呼ぶ時。思いやりを言葉にして届けて。"
-          ],
-          works: [
-            "努力が大きく報われる年。主導権を握って吉。",
-            "発想が冴えわたり周囲を魅了。新企画は春から始動を。",
-            "実力が認められ飛躍の好機。挑戦を恐れるべからず。"
-          ],
-          items: ["金色のしおり", "白い磁器の湯呑み", "檜の香り袋", "赤い水引のチャーム"]
-        },
-        "中吉": {
-          rankClass: "is-chukichi",
-          summaries: [
-            "穏やかな追い風に恵まれる良運です。急がず丁寧に積み重ねることで、確かな実りを手にできます。",
-            "人とのご縁が運を運んでくれる一年。笑顔を交わすところに新しい扉が開かれます。",
-            "心身が調和し実力を発揮しやすい年。小さな一歩の積み上げが大きな喜びへとつながります。"
-          ],
-          wishes: [
-            "一歩ずつ進めば必ず叶う。焦らず時期を待つが吉。",
-            "周囲の協力を得ることで大きく進展。相談を惜しまず。",
-            "堅実な計画が成功への近道。初心を大切に。"
-          ],
-          loves: [
-            "自然体の会話が魅力に。小さな気配りが心を温める。",
-            "紹介や再会に温かな縁。季節の行事にツキあり。",
-            "ゆったり向き合う時間で信頼が深まる。"
-          ],
-          works: [
-            "信頼が厚まる好調期。基礎を磨くほど評価が高まる。",
-            "チームでの連携が成功の鍵。丁寧な共有を心がけて。",
-            "これまでの工夫が花開く時。改善を続けて吉。"
-          ],
-          items: ["木製のキーホルダー", "茜色のハンカチ", "革のペンケース", "柚子のお茶"]
-        },
-        "吉": {
-          rankClass: "is-kichi",
-          summaries: [
-            "足元がしっかり整う落ち着いた運勢。日々の暮らしを慈しむことで、じわじわと幸福が満ちてきます。",
-            "静かな準備が実を結ぶ年です。学びや趣味を深める時間が、思いがけない喜びへとつながります。",
-            "無理のない歩みが幸運を呼ぶ穏やかな一年。身近な優しさを大切に過ごしましょう。"
-          ],
-          wishes: [
-            "欲張らず一つに絞れば叶う。計画の見直しも吉。",
-            "遠回りに見えて実は近道。信じて続けることが大切。",
-            "身近な人からの助言にヒントあり。素直に耳を傾けて。"
-          ],
-          loves: [
-            "安心感のある関係が育つ時。感謝の言葉を添えて。",
-            "穏やかに距離が縮まる兆し。共通の話題を楽しんで。",
-            "飾らない優しさが魅力を引き立てる。"
-          ],
-          works: [
-            "堅実な仕事ぶりが光る。整理整頓で効率がさらに向上。",
-            "知識の習得に最適。資格や新しい技術に挑戦を。",
-            "段取りの良さが信頼につながる。余裕ある進行を。"
-          ],
-          items: ["香り高い緑茶", "藍色のノート", "麻のコースター", "お気に入りの万年筆"]
-        },
-        "小吉": {
-          rankClass: "is-shokichi",
-          summaries: [
-            "ささやかな幸せが重なり合う優しい一年。身の回りの小さな発見を喜ぶほど、運気が上向きます。",
-            "春の芽吹きを待つような蓄えの時。自分のペースを守ることで心が晴れ渡ります。",
-            "丁寧な日々が福を呼ぶ穏やかな運気。深呼吸を忘れず、心地よい選択を重ねて。"
-          ],
-          wishes: [
-            "半分叶えば十分と心得るべし。やがて全体が整う。",
-            "少し時間はかかるが着実に前進。辛抱が花を咲かす。",
-            "身の丈に合った願いから叶っていく時。"
-          ],
-          loves: [
-            "ゆったりした歩幅で吉。言葉より行動で優しさを。",
-            "相手の話に寄り添えば絆が深まる。焦りは禁物。",
-            "温かな挨拶が新しい縁のきっかけになる。"
-          ],
-          works: [
-            "地道な改善が成果につながる。体調管理も忘れずに。",
-            "確認を重ねればミスなし。縁の下の力が認められる。",
-            "優先順位を整理すると驚くほどスムーズに進む。"
-          ],
-          items: ["和紙のぽち袋", "柑橘系のアロマ", "小花柄の巾着", "温かいほうじ茶"]
-        },
-        "末吉": {
-          rankClass: "is-suekichi",
-          summaries: [
-            "後半に向けて運気がぐんぐん上昇する大器晩成の兆し。今の経験がすべて未来の宝になります。",
-            "霧が晴れて視界が広がるように、少しずつ追い風が強まる年。前向きなひと工夫が幸運を呼びます。",
-            "今は力を蓄える静かな季節。焦らず根を張れば、やがて凛とした花が咲きます。"
-          ],
-          wishes: [
-            "今は種まきの季節。夏以降に嬉しい知らせが届く。",
-            "順序を守れば道は通ず。小さな目標から達成を。",
-            "周囲と歩調を合わせれば道が開ける時。"
-          ],
-          loves: [
-            "自分磨きが最大の近道。心が整えば良縁が訪れる。",
-            "新しい景色を見に行くと気分一新。笑顔が福を呼ぶ。",
-            "焦らず誠実なやり取りを続ければ安心感が育つ。"
-          ],
-          works: [
-            "慌てず土台を固める時。先輩の助言にヒントあり。",
-            "やり方を変えると停滞が解消。柔軟な視点を大切に。",
-            "小さな見直しが大きな前進につながる年。"
-          ],
-          items: ["丸みのある陶器のマグ", "小さな鈴のチャーム", "生成りのトートバッグ", "お香セット"]
-        }
-      };
-
-      const LOT_RANK_DISTRIBUTION = [
-        "大吉","吉","中吉","小吉","大吉","中吉","吉","末吉","小吉","中吉",
-        "大吉","吉","小吉","中吉","吉","大吉","中吉","小吉","末吉","吉",
-        "大吉","中吉","吉","小吉","中吉","吉","大吉","末吉","小吉","中吉",
-        "吉","大吉","中吉","小吉","吉","末吉","大吉","中吉","吉","小吉",
-        "中吉","吉","大吉","小吉","末吉","中吉","吉","小吉","末吉","大吉"
+      // 全50本ロット（大吉8 / 中吉11 / 吉12 / 小吉9 / 末吉6 / 凶4）
+      // 世界観：令和九年（2027年）丁未の宵宮に佇む、現代人を見透かす社の御神籤
+      const OMIKUJI_LOT = [
+        { no: 1, rank: "大吉", special: "始まりの一番", title: "暁の灯火、門を開く", theme: "special",
+          summary: "年のはじまりに一番札を引き当てた強運。迷いが霧のように晴れ、最初に浮かんだ直感が一年を照らす灯火。",
+          action: "今日中に今年の「最初に始める一つ」を紙に書き、目につく場所へ貼る。",
+          avoid: "完璧な準備を待って、せっかくの初動を翌月へ先送りすること。",
+          lucky: "午前7時の東の空と、温かい白湯の最初のひと口。",
+          note: "一番を引いた日は、謙虚さより少しの図々しさが似合う。" },
+        { no: 2, rank: "中吉", special: "", title: "湯気の向こうに福あり", theme: "vermilion",
+          summary: "急ぎ足の隣で、丁寧な所作が静かに差をつける運気。少しの余白を持つほど、良縁も好機も勝手に座っていく。",
+          action: "いつもより5分早く家を出て、信号待ちで一度深く息を吐く。",
+          avoid: "既読を急かす気持ちと、返事の早さで誠意を測る癖。",
+          lucky: "立ちのぼる焙じ茶の香りと、夕暮れ前の商店街。",
+          note: "焦らない人の声は、不思議なほどよく通る。" },
+        { no: 3, rank: "吉", special: "", title: "折れ目まで味わう栞", theme: "amber",
+          summary: "派手な奇跡より、日常の小さな段取りが効いてくる穏やかな一年。暮らしの微調整がそのまま運の底上げ。",
+          action: "机の上で一番古いメモを1枚だけ捨て、代わりに空白の付箋を置く。",
+          avoid: "勢いで増やしたサブスクや通知を、面倒だからと放置すること。",
+          lucky: "お気に入りの本の紙が擦れる音と、午後3時の日差し。",
+          note: "整った机に座ると、言い訳が減る。" },
+        { no: 4, rank: "小吉", special: "", title: "芽吹きの前の深呼吸", theme: "sage",
+          summary: "いまは土の下で根を伸ばす静かな季節。目立たない工夫や体調管理が、春以降に効いてくる地味で堅実な吉。",
+          action: "寝る前の10分だけスマホを別の部屋へ置き、首と肩をゆっくり回す。",
+          avoid: "他人のハイライト投稿と、自分の平日の夜を並べて比べること。",
+          lucky: "窓を少し開けた朝の冷たい風と、洗いたてのタオル。",
+          note: "地味に続けた人ほど、あとから笑いながら追い越す。" },
+        { no: 5, rank: "中吉", special: "", title: "軒先の風鈴、機を告ぐ", theme: "vermilion",
+          summary: "会話の端々にヒントが混ざる風の年。ひとりで抱えるより、信頼できる相手へ軽く投げるだけで道がひらける。",
+          action: "気になっていることを3行にまとめ、詳しい人へ素直に相談する。",
+          avoid: "察してほしいと黙り込み、あとから一人でモヤモヤを育てること。",
+          lucky: "駅ホームでふと聞こえる発車メロディと、少し早歩きの帰り道。",
+          note: "助けを求められるのは、運を使いこなせている証拠。" },
+        { no: 6, rank: "吉", special: "", title: "石畳を確かめる歩幅", theme: "amber",
+          summary: "足元がぶれにくい堅実な流れ。新しい道具や流行に飛びつくより、手持ちの得意技を磨く方が確実に実る。",
+          action: "毎週続けている習慣を一つだけ選び、手順を10秒短く工夫する。",
+          avoid: "飽きた勢いで、順調に育っていたものまで全部リセットすること。",
+          lucky: "雨上がりのコンクリートの匂いと、しっかり結んだ靴ひも。",
+          note: "退屈に見える反復こそ、あとで一番の武器になる。" },
+        { no: 7, rank: "大吉", special: "七福の七番", title: "七つ目の角に虹が立つ", theme: "gold",
+          summary: "思わぬ寄り道から嬉しい収穫が生まれる巡り合わせ。計算の外にあったご縁が、今年の主役へと化ける気配。",
+          action: "いつもの帰り道を一本だけ外れ、初めての角を曲がって歩いてみる。",
+          avoid: "「効率が悪い」の一言で、遊び心のある誘いをすべて断ること。",
+          lucky: "午前10時台の柔らかな光と、誰かのこぼした小さな笑い声。",
+          note: "遠回りの地図にこそ、今年の宝が印されている。" },
+        { no: 8, rank: "小吉", special: "", title: "湯呑みに映る静かな雲", theme: "sage",
+          summary: "半分うまくいけば上出来の穏やかな年。満点狙いの力を抜いたとき、かえって表情も仕上がりもやわらぐ。",
+          action: "今日のタスクから「やらなくても死なないもの」を一つ翌日へ回す。",
+          avoid: "些細な言い間違いを、夜の布団の中で何度も再生上映すること。",
+          lucky: "お気に入りのマグカップの手触りと、静かな日曜の午前中。",
+          note: "70点で笑える日は、だいたい良い流れに乗っている。" },
+        { no: 9, rank: "中吉", special: "", title: "朱の筆、新しい頁へ", theme: "vermilion",
+          summary: "学び直しとアウトプットに強い追い風。頭の中にある下書きを世に出すだけで、想像以上に良い反応が返る。",
+          action: "作りかけの資料や下書きを、未完成のまま一度だけ人に見せる。",
+          avoid: "「もう少し上手くなってから」を口癖にして、永遠に公開しないこと。",
+          lucky: "新しいペンの走り書きの音と、少し背筋が伸びる喫茶店の角席。",
+          note: "出した人だけが、次の季節の切符を受け取れる。" },
+        { no: 10, rank: "吉", special: "", title: "川辺の葦、風をいなし", theme: "amber",
+          summary: "正面からぶつかるより、柳や葦のように受け流す知恵が冴える一年。柔らかな言い換えが場の空気を整える。",
+          action: "意見がぶつかったら、まず相手の言葉の正しい部分を一つだけ拾う。",
+          avoid: "夜遅い時間帯の議論と、感情が乗ったままの即時送信。",
+          lucky: "川面を渡る風の音と、角の丸い木の箸。",
+          note: "正論をポケットにしまう余裕が、一番の大人力。" },
+        { no: 11, rank: "中吉", special: "ゾロ目・一対", title: "並ぶ鳥居、二人の息", theme: "vermilion",
+          summary: "「一対」を象徴するゾロ目の良縁札。一人では届かない場所へ、誰かとの息の合った連携で軽く飛び越える運気。",
+          action: "よく組む相手や大切な人へ、具体的で短い感謝を一言だけ伝える。",
+          avoid: "何でも自分で抱え込み、周囲の好意の居場所を消してしまうこと。",
+          lucky: "並び歩いた歩幅のリズムと、夕方5時の少し涼しい空。",
+          note: "二つの灯りが並ぶと、影まで少し小さくなる。" },
+        { no: 12, rank: "小吉", special: "", title: "古時計が刻む丁寧さ", theme: "sage",
+          summary: "急な展開は少ないものの、信用と安心感がじわじわ貯まる年。派手な言葉より、約束の時間に遅れない誠実さが光る。",
+          action: "次に会う約束をカレンダーへ即登録し、前日に軽くリマインドする。",
+          avoid: "「そのうち連絡する」を社交辞令のまま宙づりにすること。",
+          lucky: "カチリと響く時計の秒針と、季節の花を一輪だけ飾った玄関。",
+          note: "小さな約束を守る人の周りには、大きな話も集まる。" },
+        { no: 13, rank: "凶", special: "", title: "うっかり踏みぬく空回り", theme: "sumi",
+          summary: "頑張る方向が少しズレて、自分で自分を急かしている合図。いまはアクセルを踏むより、地図の向きを直す好機。",
+          action: "送信・購入・決断の前に、一度立ち上がって水をひと口飲む。",
+          avoid: "睡眠不足のまま重要な連絡や、深夜のノリの衝動買いをすること。",
+          lucky: "静かなお風呂上がりの無音と、予定を入れない半日。",
+          note: "凶は転ぶ予告ではない。靴ひもを結び直す合図である。" },
+        { no: 14, rank: "吉", special: "", title: "欄間の隙間から春風", theme: "amber",
+          summary: "停滞していた話題や関係に、ふっと風穴が空く気配。少しだけ肩の力を抜いて挨拶を交わすだけで空気が変わる。",
+          action: "しばらく連絡していない友人へ、近況を問わない軽いスタンプを送る。",
+          avoid: "過去の気まずさを掘り起こして、自分から重い前置きをつけること。",
+          lucky: "窓ガラス越しの柔らかな光と、すれ違いざまの沈丁花の香り。",
+          note: "風は大きな窓より、ほんの少しの隙間からよく通る。" },
+        { no: 15, rank: "中吉", special: "", title: "夕茜、実りを照らす", theme: "vermilion",
+          summary: "去年から地道に蒔いていた種が、ようやく色づきはじめるタイミング。遠慮せず成果を数えて自信に変える年。",
+          action: "この半年で「前よりできるようになったこと」を3つ声に出す。",
+          avoid: "せっかく褒められたのに、「いえいえ自分なんて」と即座に打ち消すこと。",
+          lucky: "帰り道に見上げる薄い茜空と、焼きたてのパンの香り。",
+          note: "「ありがとう」と受け取るだけで、運は次も顔を出す。" },
+        { no: 16, rank: "大吉", special: "", title: "潮目が変わる大航海", theme: "gold",
+          summary: "長い助走を終え、いよいよ追い風を帆いっぱいに受ける大転機。スケールを小さく見積もらず、少し先の景色を狙う年。",
+          action: "ずっと先送りしていた「やりたいこと」の日程を、今週中に仮押さえする。",
+          avoid: "「前例がないから」という理由だけで、自分のワクワクを引っ込めること。",
+          lucky: "高い空を横切る飛行機雲と、少し冷たい朝の澄んだ空気。",
+          note: "怖さが混ざるくらいの選択が、だいたい正解の顔をしている。" },
+        { no: 17, rank: "末吉", special: "", title: "蕾は固いが春は近い", theme: "indigo",
+          summary: "今は動きが鈍く見えても、季節が巡ればちゃんと帳尻が合う後伸びの運気。焦らず前半は体力と知識の仕込み期間。",
+          action: "今年読みたい本を1冊だけ選び、最初の10ページだけを今日開く。",
+          avoid: "1月の結果だけで一年全体を決めつけ、早くも投げ出すこと。",
+          lucky: "静かな深夜のキーボード音と、手のひらを温める缶コーヒー。",
+          note: "遅咲きの花ほど、散ったあとまで人の記憶に残る。" },
+        { no: 18, rank: "小吉", special: "", title: "小皿に添える季節の薬味", theme: "sage",
+          summary: "大きな買い物や環境変化より、ちょっとした工夫が効く年。普段のルーティンにひと匙の遊び心を足すと心が弾む。",
+          action: "いつも選ばない味・色・席を、今日だけあえて一つ試してみる。",
+          avoid: "無難な選択肢ばかりを並べ、退屈を時間のせいにしてしまうこと。",
+          lucky: "すりたての生姜や柚子の香りと、昼休みの15分散歩。",
+          note: "毎日を救うのは、旅行より先に小さなひと工夫。" },
+        { no: 19, rank: "吉", special: "", title: "澄んだ水鏡に映る本心", theme: "amber",
+          summary: "自分の優先順位がくっきり見えやすい澄んだ運気。無理に全員へいい顔をするのをやめた瞬間、身軽さが戻ってくる。",
+          action: "気が進まない誘いに対して、角を立てない断り文句を一つ用意する。",
+          avoid: "その場の愛想で引き受けて、あとから週末の自分を削ること。",
+          lucky: "朝一の静かな洗面所と、水滴のついた冷たいガラス。",
+          note: "減らした予定の分だけ、本当に会いたい人の席が空く。" },
+        { no: 20, rank: "中吉", special: "", title: "提灯の列、先を照らす", theme: "vermilion",
+          summary: "誰かの背中を押す役目が巡ってくると同時に、自分の視界も大きく開ける年。教えたり共有したりすることで理解が深まる。",
+          action: "最近学んだコツや便利だったやり方を、短く整理して誰かにシェアする。",
+          avoid: "ノウハウを抱え込み、完璧にまとめようとして出し渋ること。",
+          lucky: "夜の帰り道に灯る店の明かりと、誰かの「助かった」の一言。",
+          note: "渡した灯火は減らない。むしろ二倍に明るくなる。" },
+        { no: 21, rank: "末吉", special: "", title: "霧の朝の白い道しるべ", theme: "indigo",
+          summary: "先が少し見通せなくても、足元の三歩先だけは十分に見えている状態。遠くを憂うより、目の前の一段を片づける年。",
+          action: "迷っている案件を「今日できる最小の1手」にまで小さく割り直す。",
+          avoid: "まだ起きていない来月の失敗を、今からリアルにシミュレーションすること。",
+          lucky: "白く霞んだ早朝の景色と、深呼吸のあとの静かな心拍。",
+          note: "霧は立ち止まるためではなく、歩幅を落とすためにある。" },
+        { no: 22, rank: "大吉", special: "ゾロ目・調和", title: "双璧の光、調和して満つ", theme: "gold",
+          summary: "仕事と休息、理性と感情など、二つの要素が美しく噛み合うゾロ目の大吉。頑張りすぎずに結果がついてくる稀な年。",
+          action: "オンとオフを切り替える小さな儀式（音楽や着替え）を一つ決める。",
+          avoid: "好調なときに調子へ乗り、休憩やメンテナンスを真っ先に削ること。",
+          lucky: "夕空に浮かぶ一番星と、バランスの良い温かい汁物。",
+          note: "整っている人は、運の方が向こうから隣へ座る。" },
+        { no: 23, rank: "吉", special: "", title: "畳の目を読む穏やかな午後", theme: "amber",
+          summary: "細部に目が届く冷静な運気。大きなミスを未然に防いだり、散らかった情報を気持ちよく整理できたりする頼もしい一年。",
+          action: "財布の中とスマホのホーム画面から、使っていないものを3つ減らす。",
+          avoid: "細部が気になりすぎて、他人の小さな抜けまで逐一指摘すること。",
+          lucky: "畳やい草の落ち着いた香りと、風の鳴らない昼下がり。",
+          note: "余白がある画面を眺めるだけで、思考の渋滞は半分溶ける。" },
+        { no: 24, rank: "小吉", special: "", title: "小石を積むように軽やかに", theme: "sage",
+          summary: "一気に飛ばそうとするより、リズムよく淡々と進める方が性に合う年。気分が乗らない日こそ、5分着手だけで十分。",
+          action: "気が重い作業に「5分だけタイマー」をかけて、終わったら本当に休む。",
+          avoid: "「今日はやる気が出ない」と一日まるごとゼロにしてしまうこと。",
+          lucky: "タイマーが小さく鳴る音と、お気に入りの椅子に座った瞬間。",
+          note: "最初の一ミリさえ動かせば、翌日の自分が意外と続く。" },
+        { no: 25, rank: "中吉", special: "", title: "橋のたもとで風が替わる", theme: "vermilion",
+          summary: "新しい環境や役割の気配がすぐそこ。完璧な適性チェックを待つより、少し背伸びできる橋を渡る方が成長が早い。",
+          action: "今まで経験のなかった役割や話題に、今年は一度だけ手を挙げる。",
+          avoid: "「自分にはまだ早い」と、最初から舞台の袖に下がってしまうこと。",
+          lucky: "川にかかる橋を渡る瞬間と、少し背すじを伸ばして歩く靴音。",
+          note: "役割はできてから来るのではない。来たからできるようになる。" },
+        { no: 26, rank: "末吉", special: "", title: "枯れ葉の下で春を待つ", theme: "indigo",
+          summary: "結果が出るまでに少し時差があるだけの一年。いま静かに溜めている経験が、後半戦で大きな説得力へと変わっていく。",
+          action: "うまくいかなかったことを一つだけ、笑い話混じりにメモへ残す。",
+          avoid: "反応が薄いときに焦って方向転換を繰り返し、せっかくの蓄積を散らすこと。",
+          lucky: "乾いた落ち葉を踏む音と、帰り道に買う温かい焼き芋の湯気。",
+          note: "今日の空振りは、夏以降のホームランの下敷き。" },
+        { no: 27, rank: "大吉", special: "二〇二七・丁未記念", title: "丁未の灯、静かに満ちる", theme: "special",
+          summary: "令和九年・丁未（ひのとひつじ）を象徴する記念の大吉札。穏やかな灯火が周囲まで温めるように、誠実さが大きく花開く。",
+          action: "今年いちばん大切にしたい時間や人を一つ挙げ、予定表で先に守る。",
+          avoid: "慌ただしさに流されて、本当に大切な季節の節目を素通りすること。",
+          lucky: "キャンドルや間接照明の揺らぎと、少し肌寒い夜の静けさ。",
+          note: "派手な花火より、長く消えない灯りを持つ人が強い一年。" },
+        { no: 28, rank: "吉", special: "", title: "手紙を折りたたむ静けさ", theme: "amber",
+          summary: "言葉の選び方ひとつで印象が大きく上がる年。早口や短い断言より、相手が受け取りやすい温度を添えることが鍵。",
+          action: "大事なメッセージは下書きに入れて3分置き、語尾を一つ柔らかく直す。",
+          avoid: "正しさだけで押し切って、相手のうなずく余地を奪ってしまうこと。",
+          lucky: "便箋や封筒を撫でる感触と、雨の音を聞きながら過ごす夜。",
+          note: "少し余白のある言葉ほど、相手の記憶に長く残る。" },
+        { no: 29, rank: "凶", special: "", title: "通知の嵐に足をすくわれる", theme: "sumi",
+          summary: "気が散る材料が多すぎて、本来の判断力が薄れているサイン。運が悪いのではなく、単に頭の中のタブが開きすぎ。",
+          action: "使っていない通知を今日中に3種類オフにし、夜だけ集中モードにする。",
+          avoid: "マルチタスクのまま大事な約束を即決し、ダブルブッキングすること。",
+          lucky: "飛行機モードの静かな1時間と、遠くの街灯を眺める帰り道。",
+          note: "タブを閉じた瞬間、運気は意外とあっさり回復する。" },
+        { no: 30, rank: "小吉", special: "", title: "雨だれが石に描く模様", theme: "sage",
+          summary: "派手さは控えめながら、地道な改善がじわっと効いてくる年。暮らしの小さな違和感を潰すたびに、機嫌が底上げされる。",
+          action: "毎日ちょっとだけストレスだった場所を、5分で直せる範囲だけ整える。",
+          avoid: "「まあいいか」と我慢を積み上げ、ある日まとめて爆発すること。",
+          lucky: "軒下から落ちる雨だれの音と、すっきり拭いたばかりの鏡。",
+          note: "機嫌の良さは才能ではなく、小さな整備の積み重ね。" },
+        { no: 31, rank: "中吉", special: "", title: "新しい地図に印を落とす", theme: "vermilion",
+          summary: "移動や探索にツキがある一年。知らない街や店、初めての分野に足を運ぶたび、思っていた以上の発見が転がり込む。",
+          action: "行ったことのない駅か店を一つ決め、今月中の予定に書き込む。",
+          avoid: "慣れた場所と慣れた会話だけに閉じこもり、季節の変化を見逃すこと。",
+          lucky: "窓の外を流れていく電車の景色と、旅先の朝の冷えた空気。",
+          note: "景色を変えると、悩んでいた問題の大きさが急に縮む。" },
+        { no: 32, rank: "末吉", special: "", title: "夕暮れの坂をゆるりと上る", theme: "indigo",
+          summary: "スタートは少し重くても、歩けば歩くほど景色が開ける登り調子の一年。息切れする前にこまめな休憩を挟むのがコツ。",
+          action: "無理なく続けられるペースを「いつもの7割」に落として再設定する。",
+          avoid: "最初から全力疾走して、春になる前に息切れしてしまうこと。",
+          lucky: "坂の上から見下ろす夕方の街並みと、深呼吸のあとの冷たい水。",
+          note: "上り坂で大事なのは速度ではなく、止まらず休む技術。" },
+        { no: 33, rank: "吉", special: "ゾロ目・三拍子", title: "三拍子でほどける結び目", theme: "amber",
+          summary: "「試す・整える・休む」の三拍子が噛み合うゾロ目の好運札。行き詰まっていたことも、リズムを変えるだけでスッと解ける。",
+          action: "何かを選ぶときは「三択」に絞り、三つ目で軽く笑って決めてしまう。",
+          avoid: "選択肢を十個も広げて、比べ疲れたまま結局何もしないこと。",
+          lucky: "心地よいリズムの音楽と、三回ゆっくり吸い込む深呼吸。",
+          note: "人生の結び目は、力任せよりリズムでほどく方が早い。" },
+        { no: 34, rank: "小吉", special: "", title: "軒下の陽だまりで整える", theme: "sage",
+          summary: "攻めるより守りを固める方が心地よく成果が出る年。睡眠・食事・運動の基本へ戻るほど、判断も表情も冴えわたる。",
+          action: "今日は湯船に浸かるか、温かい飲み物で内側から体を緩めて眠る。",
+          avoid: "気合とカフェインだけで乗り切るのを、標準装備にしてしまうこと。",
+          lucky: "昼前のぽかぽかした陽だまりと、少し厚手の靴下の安心感。",
+          note: "元気は貯金できる。まずは今夜30分だけ早く布団へ。" },
+        { no: 35, rank: "中吉", special: "", title: "一音の余韻が縁を呼ぶ", theme: "vermilion",
+          summary: "自分のこだわりや好きを静かに発信すると、同じ温度の人が見つかりやすい年。万人受けを狙うより、少しの偏愛が武器。",
+          action: "「実はこれが好き」と思っているものを、気負わず一つ言葉にしてみる。",
+          avoid: "周囲の無難な反応に合わせすぎて、自分の輪郭を薄めてしまうこと。",
+          lucky: "鈴やピアノの澄んだ余韻と、お気に入りの店に流れるBGM。",
+          note: "尖った好きの角には、ちゃんと似た人が集まる。" },
+        { no: 36, rank: "大吉", special: "", title: "開けた空に連凧が舞う", theme: "gold",
+          summary: "一つの成功が次のご縁や機会を芋づる式に連れてくる上昇気流。流れが来たときは遠慮せず、リズムよく波に乗る年。",
+          action: "嬉しい出来事があったら、その日のうちに関係者へ喜びを共有する。",
+          avoid: "うまくいっているときほど疑心暗鬼になり、せっかくの波を止めること。",
+          lucky: "風がよく通る広い公園と、高く澄んだ冬の青空。",
+          note: "連なって上がる幸運の糸は、感謝という手で握ると切れない。" },
+        { no: 37, rank: "吉", special: "", title: "古本の余白にメモを足す", theme: "amber",
+          summary: "過去の経験や昔のノートに、今の問題を解く鍵が眠っている年。新しく買い足す前に、手元の宝探しから始めるのが吉。",
+          action: "以前作ったメモや写真フォルダを5分だけ見返し、一つ拾い上げる。",
+          avoid: "「古いものは全部ダメ」と決めつけ、積み上げた資産を捨てること。",
+          lucky: "古書店の落ち着いた匂いと、夕暮れに灯るデスクライト。",
+          note: "昔の自分も、意外と今ほしい答えを残している。" },
+        { no: 38, rank: "凶", special: "", title: "見栄の鎧が少し重たい日", theme: "sumi",
+          summary: "よく見られようと力みすぎて、息が浅くなっている注意札。格好いいふりを脱いだ方が、むしろ評価も居心地も上がる。",
+          action: "分からないことを一つだけ「詳しく教えてほしい」と素直に聞いてみる。",
+          avoid: "知ったかぶりのまま話を広げ、あとで自分から苦しくなること。",
+          lucky: "部屋着に着替えた瞬間の脱力感と、飾らない友人の短い一言。",
+          note: "弱さを見せられる人は、本当は一番折れにくい。" },
+        { no: 39, rank: "末吉", special: "", title: "灯台の下で待つ静かな潮", theme: "indigo",
+          summary: "目の前に大きな波がなくても、着実に水位が上がっている後半期待型。今は焦って騒がず、次の合図に備える賢さが光る。",
+          action: "次に動き出したいときに必要な道具や連絡先を、1箇所にまとめる。",
+          avoid: "静かな時期を「運が落ちた」と勘違いし、自暴自棄な判断をすること。",
+          lucky: "夜の海辺や広い窓から見える静かな光と、穏やかな呼吸。",
+          note: "静かな時間は、飛ぶ前のひざ曲げにすぎない。" },
+        { no: 40, rank: "吉", special: "", title: "茶柱より先に気づく機微", theme: "amber",
+          summary: "相手の表情や場の空気の変化をいち早く察知できる穏やかな好運。少しの先回りが、思いのほか大きな感謝につながる。",
+          action: "一緒に過ごす人のグラスや荷物に、さりげなく気づいたら一言添える。",
+          avoid: "先回りしすぎて、相手の自分で試す機会まで奪ってしまうこと。",
+          lucky: "湯呑みに広がる緑茶の香りと、少し早めの夕方のチャイム。",
+          note: "優しい観察力は、どんな高価な贈り物より心に残る。" },
+        { no: 41, rank: "中吉", special: "", title: "朱印が押される確かな歩み", theme: "vermilion",
+          summary: "これまで続けてきたことに、目に見える節目や承認が訪れる嬉しい運気。照れずに実績を整えて、堂々と次の扉を叩く年。",
+          action: "自分が取り組んできた成果や経歴を、短い自己紹介に更新しておく。",
+          avoid: "「自分なんてまだまだ」と控えすぎ、せっかくの機会を他へ譲ること。",
+          lucky: "朱肉が紙に吸われる瞬間と、少し背すじを伸ばして歩く朝の道。",
+          note: "印が押されるときは、たいてい準備より少し早く来る。" },
+        { no: 42, rank: "大吉", special: "", title: "金波の海、舵は軽やか", theme: "gold",
+          summary: "迷っていた選択がすっきり片づき、驚くほど軽やかに前進できる大吉運。楽しみながら進んだ先で、大きな果実が実る。",
+          action: "気になっている二つの選択肢のうち、「話していて笑顔になれる方」を選ぶ。",
+          avoid: "損得の電卓だけを叩き続け、自分の本音を最後まで置き去りにすること。",
+          lucky: "水面に跳ねる午後の光と、鼻歌が出そうなくらい軽い帰り道。",
+          note: "楽しめる人は、真面目すぎる人より遠くまで行ける。" },
+        { no: 43, rank: "小吉", special: "", title: "小さな鉢に毎日ひと匙", theme: "sage",
+          summary: "大きな一発逆転はないけれど、毎日の小さな楽しみが心を満たしてくれる年。自分の機嫌を守る工夫がそのまま幸運の種。",
+          action: "週末に「自分のためだけの30分」を一つだけ予約して守る。",
+          avoid: "誰かの都合を全部優先し、自分の充電残量をゼロまで放置すること。",
+          lucky: "観葉植物の新しい葉の色と、霧吹きの細かい水の音。",
+          note: "小さな水を絶やさない人が、結局いちばん豊かになる。" },
+        { no: 44, rank: "凶", special: "ゾロ目・厄祓い反転札", title: "厄を落として、ここから反転", theme: "sumi",
+          summary: "四並びのゾロ目を引くとは、むしろ大厄を先にまとめて払い切る希少な反転札。今が底なら、あとは上がる道しか残っていない。",
+          action: "もう使っていない古い小物を一つ手放し、「お疲れさま」と区切りをつける。",
+          avoid: "「やっぱり自分はダメだ」と物語を暗く盛って、運の反転を遅らせること。",
+          lucky: "冷たい水で手を洗ったあとの爽快感と、夕暮れの澄んだ空気。",
+          note: "底を踏んだボールほど、次は誰より高く跳ね返る。" },
+        { no: 45, rank: "吉", special: "", title: "暖簾をくぐれば笑い声", theme: "amber",
+          summary: "肩肘を張らない集まりや、馴染みの場所で心がほどける年。気の置けない雑談の中に、思わぬ近道が転がっている。",
+          action: "気が合う人と、目的を決めないお茶やご飯の時間を一度だけ作る。",
+          avoid: "「何か生産性がないと無駄」と、雑談の価値まで切り捨てること。",
+          lucky: "店の暖簾が風に揺れる音と、温かい味噌汁の最初の湯気。",
+          note: "いいアイデアは、だいたい真面目な会議の外で笑っている。" },
+        { no: 46, rank: "末吉", special: "", title: "夕立のあと、道が澄む", theme: "indigo",
+          summary: "ちょっとした予定変更や遠回りが起こるかもしれないが、それは通り雨。過ぎ去ったあとの見通しはむしろずっと良くなる。",
+          action: "予定が崩れたら「余った30分で何しよう」と即座に遊びへ切り替える。",
+          avoid: "変えられない過去のトラブルを悔やみ、次の1時間まで雨雲にすること。",
+          lucky: "雨上がりに光るアスファルトと、虹を探して見上げた空。",
+          note: "傘を畳む瞬間を思えば、少しの濡れはいい話のタネ。" },
+        { no: 47, rank: "中吉", special: "", title: "筆先が踊る創造の春", theme: "vermilion",
+          summary: "アイデアや工夫が次々と浮かびやすい軽快な年。頭の中でこね続けるより、小さな試作品をすぐ作るほど運が加速する。",
+          action: "思いついたアイデアを30秒でメモし、その日のうちに1個だけ試す。",
+          avoid: "評価を先回りして怖がり、せっかくの閃きをその場でボツにすること。",
+          lucky: "ノートを開く瞬間の音と、明るい午前の窓際の席。",
+          note: "完璧な設計図より、雑な試作品のほうが世界を動かす。" },
+        { no: 48, rank: "小吉", special: "", title: "帰り道に拾う小さな灯り", theme: "sage",
+          summary: "特別な事件がなくても、ふとした親切や美味しい一皿に救われる優しい一年。当たり前に見える日々を見直す好機。",
+          action: "寝る前に「今日ちょっといい気分だった瞬間」を一つだけ思い出す。",
+          avoid: "足りないものばかりを数えて、すでにある幸せを透明扱いすること。",
+          lucky: "夕方に焼きたての匂いがする通りと、静かな部屋で聞く音楽。",
+          note: "気づける人の一日は、同じ24時間でも密度が違う。" },
+        { no: 49, rank: "吉", special: "", title: "結ぶ手元が次の縁を呼ぶ", theme: "amber",
+          summary: "締めくくりと橋渡しの両方がうまく噛み合う穏やかな好運。今の仕事や関係へ感謝を添えると、次の一年がぐっと軽くなる。",
+          action: "やりっぱなしになっていた約束や返事を、今週中に一つだけ完了させる。",
+          avoid: "未完了の小さな気がかりを、見えないふりで来月へ繰り越すこと。",
+          lucky: "紐やリボンをきれいに結ぶ感触と、すっきり片づいた玄関。",
+          note: "きれいに畳んだ一年の上にしか、次の福は重ならない。" },
+        { no: 50, rank: "大吉", special: "大尾の五十番", title: "五十番、満ちて次へ開く", theme: "special",
+          summary: "五十本の結びを飾る大尾の大吉札。これまでの歩みすべてに意味が宿り、集大成と新たな幕開けが同時に訪れる特別な年。",
+          action: "これまで支えてくれた人へ、短くても自分の言葉で一年の抱負を伝える。",
+          avoid: "満足して足を止め、せっかく開いた次の扉の前で立ち尽くすこと。",
+          lucky: "大晦日の澄んだ鐘の余韻と、新しい年の最初の朝日。",
+          note: "終わりを引いたのではない。一番広い始まりを引いた。" }
       ];
-
-      const OMIKUJI_LOT = LOT_RANK_DISTRIBUTION.map((rank, idx) => {
-        const id = idx + 1;
-        const tpl = RANK_TEMPLATES[rank];
-        return {
-          id,
-          rank,
-          rankClass: tpl.rankClass,
-          summary: tpl.summaries[idx % tpl.summaries.length],
-          wish: tpl.wishes[(idx + 1) % tpl.wishes.length],
-          love: tpl.loves[(idx + 2) % tpl.loves.length],
-          work: tpl.works[(idx + 1) % tpl.works.length],
-          item: tpl.items[idx % tpl.items.length]
-        };
-      });
 
       /* =========================================
          localStorage ロット・履歴管理
@@ -1811,10 +2187,27 @@
           const raw = localStorage.getItem(STORAGE_KEYS.deviceResult);
           if (!raw) return null;
           const parsed = JSON.parse(raw);
-          if (!parsed || typeof parsed !== "object" || !Number.isInteger(parsed.id) || !parsed.rank) {
+          const itemNo = Number(parsed && (parsed.no ?? parsed.id));
+          if (!parsed || !Number.isInteger(itemNo) || itemNo < 1 || itemNo > TOTAL_LOT_COUNT) {
             return null;
           }
-          return parsed;
+          // 最新LOTデータから不足フィールドを補完（旧形式からの後方互換）
+          const latest = OMIKUJI_LOT.find((entry) => entry.no === itemNo);
+          if (!latest) return null;
+          return {
+            no: latest.no,
+            id: latest.no,
+            rank: latest.rank,
+            special: latest.special,
+            title: latest.title,
+            summary: latest.summary,
+            action: latest.action,
+            avoid: latest.avoid,
+            lucky: latest.lucky,
+            note: latest.note,
+            theme: latest.theme,
+            drawnAt: parsed.drawnAt || ""
+          };
         } catch (_) {
           return null;
         }
@@ -1841,29 +2234,32 @@
 
       function getAvailableLotItems() {
         const usedSet = new Set(loadUsedIds());
-        return OMIKUJI_LOT.filter((item) => !usedSet.has(item.id));
+        return OMIKUJI_LOT.filter((item) => !usedSet.has(item.no));
       }
 
       function drawFromLot() {
         const usedIds = loadUsedIds();
         const usedSet = new Set(usedIds);
-        const available = OMIKUJI_LOT.filter((item) => !usedSet.has(item.id));
+        const available = OMIKUJI_LOT.filter((item) => !usedSet.has(item.no));
         if (available.length === 0) return null;
 
         const chosen = available[Math.floor(Math.random() * available.length)];
         const result = {
-          id: chosen.id,
+          no: chosen.no,
+          id: chosen.no,
           rank: chosen.rank,
-          rankClass: chosen.rankClass,
+          special: chosen.special,
+          title: chosen.title,
           summary: chosen.summary,
-          wish: chosen.wish,
-          love: chosen.love,
-          work: chosen.work,
-          item: chosen.item,
+          action: chosen.action,
+          avoid: chosen.avoid,
+          lucky: chosen.lucky,
+          note: chosen.note,
+          theme: chosen.theme,
           drawnAt: new Date().toISOString()
         };
 
-        usedIds.push(chosen.id);
+        usedIds.push(chosen.no);
         saveUsedIds(usedIds);
         saveDeviceResult(result);
         return result;
@@ -1911,13 +2307,19 @@
       const progressDots = Array.from(document.querySelectorAll(".progress-dot"));
 
       const revisitNotice = document.getElementById("revisit-notice");
+      const resultCardGlow = document.getElementById("result-card-glow");
+      const resultCard = document.getElementById("result-card");
       const resultNumber = document.getElementById("result-number");
+      const resultSpecial = document.getElementById("result-special");
       const resultRank = document.getElementById("result-rank");
+      const yakuyokeStamp = document.getElementById("yakuyoke-stamp");
+      const resultTitle = document.getElementById("result-title");
       const resultSummary = document.getElementById("result-summary");
-      const resultWish = document.getElementById("result-wish");
-      const resultLove = document.getElementById("result-love");
-      const resultWork = document.getElementById("result-work");
-      const resultItem = document.getElementById("result-item");
+      const resultAction = document.getElementById("result-action");
+      const resultAvoid = document.getElementById("result-avoid");
+      const resultLucky = document.getElementById("result-lucky");
+      const btnUragakiToggle = document.getElementById("btn-uragaki-toggle");
+      const resultNote = document.getElementById("result-note");
       const resultDrawnAt = document.getElementById("result-drawn-at");
 
       const adminAuthForm = document.getElementById("admin-auth-form");
@@ -2208,14 +2610,23 @@
         }
       }
 
-      function spawnResultBurst() {
+      function spawnResultBurst(theme = "gold") {
         const cx = viewW * 0.5;
         const cy = viewH * 0.38;
-        const colors = ["#fff2b2", "#e5b94c", "#ffd6df", "#ffffff", "#e24734", "#f8b4c4"];
+        let colors = ["#fff2b2", "#e5b94c", "#ffd6df", "#ffffff", "#e24734", "#f8b4c4"];
+        if (theme === "special") {
+          colors = ["#fff8c9", "#f5cf64", "#e5b94c", "#ffffff", "#ffd6df"];
+        } else if (theme === "sumi") {
+          colors = ["#e8edf2", "#c8d0dc", "#ffffff", "#6f7f96", "#c4453a"];
+        } else if (theme === "indigo") {
+          colors = ["#dbe5f4", "#a9bddb", "#ffffff", "#e5b94c"];
+        } else if (theme === "sage") {
+          colors = ["#e2efe0", "#c2dcc0", "#fff2b2", "#ffd6df"];
+        }
         for (let i = 0; i < 95; i++) {
           const angle = -Math.PI * 0.5 + (Math.random() - 0.5) * Math.PI * 1.45;
           const speed = 150 + Math.random() * 360;
-          const isPetal = Math.random() < 0.36;
+          const isPetal = theme !== "sumi" && Math.random() < 0.34;
           burstParticles.push({
             kind: isPetal ? "sakura" : "confetti",
             x: cx + (Math.random() - 0.5) * 32,
@@ -2372,16 +2783,40 @@
          結果表示・振る処理
          ========================================= */
       function renderFortune(result, isRevisit = false) {
-        const numText = `第${result.id}番`;
+        const itemNo = result.no ?? result.id;
+        const numText = `第${itemNo}番`;
+        const theme = result.theme || "amber";
+
+        resultCardGlow.setAttribute("data-theme", theme);
+        resultCard.setAttribute("data-theme", theme);
+        resultCard.scrollTop = 0;
+
         stickNum.textContent = numText;
         resultNumber.textContent = numText;
+
+        if (result.special) {
+          resultSpecial.textContent = result.special;
+          resultSpecial.hidden = false;
+        } else {
+          resultSpecial.textContent = "";
+          resultSpecial.hidden = true;
+        }
+
         resultRank.textContent = result.rank;
-        resultRank.className = `fortune-rank ${result.rankClass || "is-kichi"}`;
-        resultSummary.textContent = result.summary;
-        resultWish.textContent = result.wish;
-        resultLove.textContent = result.love;
-        resultWork.textContent = result.work;
-        resultItem.textContent = result.item;
+        resultRank.className = `fortune-rank${result.rank === "大吉" ? " is-daikichi" : ""}`;
+        yakuyokeStamp.hidden = result.rank !== "凶";
+
+        resultTitle.textContent = result.title || "";
+        resultSummary.textContent = result.summary || "";
+        resultAction.textContent = result.action || "";
+        resultAvoid.textContent = result.avoid || "";
+        resultLucky.textContent = result.lucky || "";
+
+        // 裏書は初期状態で閉じる
+        resultNote.textContent = result.note || "";
+        resultNote.hidden = true;
+        btnUragakiToggle.setAttribute("aria-expanded", "false");
+        btnUragakiToggle.textContent = "裏書をそっと覗く";
 
         revisitNotice.hidden = !isRevisit;
         const formatted = formatDateTime(result.drawnAt);
@@ -2476,7 +2911,7 @@
         setTimeout(() => {
           cylinderWrap.classList.add("is-ejecting");
           playBellSound();
-          spawnResultBurst();
+          spawnResultBurst(fortune.theme || "gold");
         }, 280);
 
         setTimeout(() => flashOverlay.classList.add("is-flashing"), 700);
@@ -2536,7 +2971,7 @@
         adminRemaining.textContent = `残り ${remaining} / ${TOTAL_LOT_COUNT} 本`;
         adminProgressFill.style.width = `${(remaining / TOTAL_LOT_COUNT) * 100}%`;
 
-        const counts = { "大吉": 0, "中吉": 0, "吉": 0, "小吉": 0, "末吉": 0 };
+        const counts = { "大吉": 0, "中吉": 0, "吉": 0, "小吉": 0, "末吉": 0, "凶": 0 };
         available.forEach((item) => {
           if (counts[item.rank] !== undefined) counts[item.rank] += 1;
         });
@@ -2547,7 +2982,7 @@
         const saved = loadDeviceResult();
         if (saved) {
           const dt = formatDateTime(saved.drawnAt);
-          adminDeviceStatus.textContent = `引換済み（第${saved.id}番・${saved.rank}${dt ? `・${dt}` : ""}）`;
+          adminDeviceStatus.textContent = `引換済み（第${saved.no}番・${saved.rank}${dt ? `・${dt}` : ""}）`;
         } else {
           adminDeviceStatus.textContent = "未引換";
         }
@@ -2698,6 +3133,13 @@
         playStartSound();
         updateOpeningNotice();
         showScreen("opening");
+      });
+
+      btnUragakiToggle.addEventListener("click", () => {
+        const isOpen = !resultNote.hidden;
+        resultNote.hidden = isOpen;
+        btnUragakiToggle.setAttribute("aria-expanded", String(!isOpen));
+        btnUragakiToggle.textContent = isOpen ? "裏書をそっと覗く" : "裏書を閉じる";
       });
 
       soundToggle.addEventListener("click", () => {
