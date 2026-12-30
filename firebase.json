@@ -10,27 +10,35 @@
     }
   },
   "hosting": {
-    "public": ".",
+    "public": "dist",
     "ignore": [
       "firebase.json",
-      ".firebaserc",
-      "firestore.rules",
-      "firestore.indexes.json",
-      ".git",
-      ".git/**",
-      ".firebase",
-      ".firebase/**",
-      ".*/**",
       "**/.*",
-      "**/node_modules/**",
-      "*.md",
-      "scripts/**"
+      "**/node_modules/**"
     ],
     "cleanUrls": true,
     "trailingSlash": false,
     "headers": [
       {
-        "source": "/index.html",
+        "source": "/assets/**",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=31536000, immutable"
+          }
+        ]
+      },
+      {
+        "source": "/sounds/**",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=604800, stale-while-revalidate=86400"
+          }
+        ]
+      },
+      {
+        "source": "/",
         "headers": [
           {
             "key": "Cache-Control",
@@ -39,7 +47,7 @@
         ]
       },
       {
-        "source": "/",
+        "source": "/index.html",
         "headers": [
           {
             "key": "Cache-Control",

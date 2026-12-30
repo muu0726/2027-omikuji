@@ -1,0 +1,21 @@
+:root {
+      --crimson-deep: #4a0812;
+      --crimson-mid: #7a0e1e;
+      --vermilion: #c82c24;
+      --vermilion-bright: #dc3c2a;
+      --gold-light: #fff2b2;
+      --gold: #e5b94c;
+      --gold-dark: #b07d1f;
+      --gold-shadow: #6e480a;
+      --washi: #f9f3e3;
+      --washi-warm: #eadec4;
+      --washi-edge: #d8c39b;
+      --ink: #231815;
+      --ink-soft: #4e3b31;
+      --wood-outline: #26140c;
+      --font-serif: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-left: env(safe-area-inset-left, 0px);
+      --safe-right: env(safe-area-inset-right, 0px);
+    }
