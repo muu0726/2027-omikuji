@@ -10,15 +10,10 @@ rules_version = '2';
 // Document ID: stickId matching ^([1-9]|[1-4][0-9]|50)$ (only year == '2027')
 // Fields:
 //   - no: int (required, immutable after create, 1..50, string(no) == stickId)
-//   - rank: string (required, immutable after create, enum: 大吉/中吉/吉/小吉/末吉/凶)
-//   - special: string (required, immutable after create, 0..40 chars)
-//   - title: string (required, immutable after create, 1..60 chars)
-//   - summary: string (required, immutable after create, 1..300 chars)
-//   - action: string (required, immutable after create, 1..200 chars)
-//   - avoid: string (required, immutable after create, 1..200 chars)
-//   - lucky: string (required, immutable after create, 1..200 chars)
-//   - note: string (required, immutable after create, 1..200 chars)
-//   - theme: string (required, immutable after create, enum: special/gold/vermilion/amber/sage/indigo/sumi)
+//   - rank: string (required, immutable after create, enum: 大吉/中吉/小吉/吉/末吉/凶/大凶)
+//   - summary: string (required, immutable after create, 1..200 chars)
+//   - items: map (required, immutable after create, exact keys: ganbou, machibito, usemono, ryokou, shoubai, gakumon, renai, yamai; each string 1..80 chars)
+//   - theme: string (required, immutable after create, enum: gold/vermilion/amber/sage/indigo/sumi)
 //   - drawn: bool (required, false on create/admin reset; false -> true on user draw)
 //   - drawnAt: timestamp | null (required, null on create/admin reset; == request.time on user draw)
 //   - drawnBy: string (required, '' on create/admin reset; == request.auth.uid on user draw)
@@ -28,17 +23,12 @@ rules_version = '2';
 // Fields:
 //   - year: string (required, must be '2027')
 //   - no: int (required, 1..50)
-//   - result: map (required, exact keys: no, rank, special, title, summary, action, avoid, lucky, note, theme)
+//   - result: map (required, exact keys: no, rank, summary, items, theme)
 //       - no: int (required, == document's no)
-//       - rank: string (required, enum)
-//       - special: string (required, 0..40 chars)
-//       - title: string (required, 1..60 chars)
-//       - summary: string (required, 1..300 chars)
-//       - action: string (required, 1..200 chars)
-//       - avoid: string (required, 1..200 chars)
-//       - lucky: string (required, 1..200 chars)
-//       - note: string (required, 1..200 chars)
-//       - theme: string (required, enum)
+//       - rank: string (required, enum: 大吉/中吉/小吉/吉/末吉/凶/大凶)
+//       - summary: string (required, 1..200 chars)
+//       - items: map (required, exact 8 keys, each string 1..80 chars)
+//       - theme: string (required, enum: gold/vermilion/amber/sage/indigo/sumi)
 //   - drawnAt: timestamp (required, == request.time)
 // Note: Immutable after create (update denied). Owners and admins may delete for reset.
 //
@@ -78,11 +68,11 @@ service cloud.firestore {
     }
 
     function isValidRank(r) {
-      return r in ['大吉', '中吉', '吉', '小吉', '末吉', '凶'];
+      return r in ['大吉', '中吉', '小吉', '吉', '末吉', '凶', '大凶'];
     }
 
     function isValidTheme(t) {
-      return t in ['special', 'gold', 'vermilion', 'amber', 'sage', 'indigo', 'sumi'];
+      return t in ['gold', 'vermilion', 'amber', 'sage', 'indigo', 'sumi'];
     }
 
     function isValidStickId(stickId) {
@@ -101,14 +91,30 @@ service cloud.firestore {
       return data.keys().hasAll(fields) && data.keys().hasOnly(fields);
     }
 
+    function isValidItemsMap(items) {
+      let allowedKeys = [
+        'ganbou', 'machibito', 'usemono', 'ryokou',
+        'shoubai', 'gakumon', 'renai', 'yamai'
+      ];
+      return items is map &&
+        hasExactKeys(items, allowedKeys) &&
+        isValidStr(items.ganbou, 1, 80) &&
+        isValidStr(items.machibito, 1, 80) &&
+        isValidStr(items.usemono, 1, 80) &&
+        isValidStr(items.ryokou, 1, 80) &&
+        isValidStr(items.shoubai, 1, 80) &&
+        isValidStr(items.gakumon, 1, 80) &&
+        isValidStr(items.renai, 1, 80) &&
+        isValidStr(items.yamai, 1, 80);
+    }
+
     // ===============================================================
     // Domain Validators
     // ===============================================================
 
     function isValidStickContent(data, stickId) {
       let allowedKeys = [
-        'no', 'rank', 'special', 'title', 'summary',
-        'action', 'avoid', 'lucky', 'note', 'theme',
+        'no', 'rank', 'summary', 'items', 'theme',
         'drawn', 'drawnAt', 'drawnBy'
       ];
       return hasExactKeys(data, allowedKeys) &&
@@ -116,13 +122,8 @@ service cloud.firestore {
         string(data.no) == stickId &&
         isValidRank(data.rank) &&
         isValidTheme(data.theme) &&
-        isValidStr(data.special, 0, 40) &&
-        isValidStr(data.title, 1, 60) &&
-        isValidStr(data.summary, 1, 300) &&
-        isValidStr(data.action, 1, 200) &&
-        isValidStr(data.avoid, 1, 200) &&
-        isValidStr(data.lucky, 1, 200) &&
-        isValidStr(data.note, 1, 200);
+        isValidStr(data.summary, 1, 200) &&
+        isValidItemsMap(data.items);
     }
 
     // Used for admin create and full reset updates
@@ -144,22 +145,14 @@ service cloud.firestore {
     }
 
     function isValidResultMap(result, expectedNo) {
-      let allowedKeys = [
-        'no', 'rank', 'special', 'title', 'summary',
-        'action', 'avoid', 'lucky', 'note', 'theme'
-      ];
+      let allowedKeys = ['no', 'rank', 'summary', 'items', 'theme'];
       return result is map &&
         hasExactKeys(result, allowedKeys) &&
         result.no == expectedNo &&
         isValidRank(result.rank) &&
         isValidTheme(result.theme) &&
-        isValidStr(result.special, 0, 40) &&
-        isValidStr(result.title, 1, 60) &&
-        isValidStr(result.summary, 1, 300) &&
-        isValidStr(result.action, 1, 200) &&
-        isValidStr(result.avoid, 1, 200) &&
-        isValidStr(result.lucky, 1, 200) &&
-        isValidStr(result.note, 1, 200);
+        isValidStr(result.summary, 1, 200) &&
+        isValidItemsMap(result.items);
     }
 
     function isValidDevice(data) {
