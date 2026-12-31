@@ -27,7 +27,6 @@ export class CeremonyController {
   private shakeInstruction = document.getElementById("shake-instruction")!;
   private shakeSubhint = document.getElementById("shake-subhint")!;
   private shakeSkipHint = document.getElementById("shake-skip-hint")!;
-  private caption = document.getElementById("ceremony-caption")!;
   private cabinetGrid = document.getElementById("cabinet-grid")!;
   private scrollEl = document.getElementById("ceremony-scroll")!;
   private scrollNoEl = document.getElementById("scroll-inner-no")!;
@@ -162,8 +161,8 @@ export class CeremonyController {
     this.scrollItems.gakumon.textContent = fortune.items.gakumon;
     this.scrollItems.renai.textContent = fortune.items.renai;
     this.scrollItems.yamai.textContent = fortune.items.yamai;
-    this.shakeInstruction.textContent = `第${fortune.no}番が出ました！`;
-    this.shakeSubhint.textContent = "番号の引き出しを探しに行きます";
+    this.shakeInstruction.textContent = "\u00A0";
+    this.shakeSubhint.textContent = "\u00A0";
     this.shakeSkipHint.hidden = false;
 
     this.deps.sound.stopShakeSound(0.03);
@@ -199,7 +198,6 @@ export class CeremonyController {
 
       this.screenCeremony.classList.remove("stage-3", "stage-4", "stage-5");
       this.screenCeremony.classList.add("stage-2");
-      this.caption.textContent = `五十番の棚より 第${targetNo}番 を探す`;
       this.ceremonySkipHint.textContent = "画面タップで次へ ▸";
       this.scrollEl.setAttribute("aria-hidden", "true");
       this.deps.showScreen("ceremony");
@@ -208,20 +206,17 @@ export class CeremonyController {
     } else if (nextStage === 3) {
       targetCell?.classList.add("is-target", "is-open");
       this.screenCeremony.classList.add("stage-3");
-      this.caption.textContent = `第${targetNo}番 の引き出しを開く`;
       this.deps.sound.playDrawerSlideSound();
       this.deps.vibrate([28, 22, 18]);
       this.scheduleNext(1450);
     } else if (nextStage === 4) {
       this.setScrollOrigin(targetNo);
       this.screenCeremony.classList.add("stage-4");
-      this.caption.textContent = "巻物を取り出しています";
       this.deps.sound.playScrollEmergeSound();
       this.scheduleNext(1400);
     } else if (nextStage === 5) {
       this.screenCeremony.classList.add("stage-5");
       this.scrollEl.setAttribute("aria-hidden", "false");
-      this.caption.textContent = "御神籤が開きました";
       this.ceremonySkipHint.textContent = "画面タップで結果カード・抱負奉納へ ▸";
       this.deps.sound.playScrollUnrollSound();
       this.deps.particles.spawnResultBurst(this.fortune.theme);
